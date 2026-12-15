@@ -26,6 +26,7 @@ def main():
     p.add_argument("results", help="a results file written by run.py")
     p.add_argument("--out", required=True, help="the STATUS.md file to write")
     p.add_argument("--suites", default=",".join(KNOWN_SUITES), help="suites a full run has (default: the nine core suites)")
+    p.add_argument("--core-commit", help="the papoose-core commit of a compendium run")
     args = p.parse_args()
 
     # <UTC start time>-<project>-<commit>.tsv; the commit can contain "-", as in 57a0ff8-dirty
@@ -41,7 +42,10 @@ def main():
         c[f[3]] += int(n) if n.isdigit() else 1
 
     rel = os.path.relpath(args.results, os.path.dirname(os.path.abspath(args.out)))
-    out = ["# TCK status", "", f"Last run: {when}", f"{project} commit: {commit}", f"Results: `{rel}`", ""]
+    out = ["# TCK status", "", f"Last run: {when}", f"{project} commit: {commit}"]
+    if args.core_commit:
+        out.append(f"papoose-core commit: {args.core_commit}")
+    out += [f"Results: `{rel}`", ""]
     expected = [s for s in args.suites.split(",") if s]
     missing = [s for s in expected if s not in counts]
     if missing:

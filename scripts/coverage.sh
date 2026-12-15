@@ -2,7 +2,8 @@
 # SPDX-FileCopyrightText: the original author or authors
 # SPDX-License-Identifier: Apache-2.0
 #
-# Writes a JaCoCo coverage report of a Papoose tree from the coverage data of TCK runs.
+# Writes a JaCoCo coverage report of a Papoose tree from the coverage data of TCK runs. The
+# report has the classes of the tree only.
 #
 # Usage: coverage.sh <name> [exec ...]
 #
@@ -40,13 +41,16 @@ cli="$build/jacoco/org.jacoco.cli-$version-nodeps.jar"
 rm -rf "$out"
 mkdir -p "$out/classfiles"
 
-# The class folders in the order of the TCK classpath: the framework module, then the Papoose
-# jars of cp.txt, then the other modules. When two modules have a class with the same name,
-# the JVM loads the copy that comes first, and the JaCoCo report refuses both copies. So a
-# folder that repeats a class of an earlier folder goes to the report as a copy without it.
+# The class folders in the order of the TCK classpath: the module that build-papoose.sh built,
+# then the jars of its cp.txt that are in the tree, then the other modules. When two modules
+# have a class with the same name, the JVM loads the copy that comes first, and the JaCoCo
+# report refuses both copies. So a folder that repeats a class of an earlier folder goes to the
+# report as a copy without it. For a compendium tree, the report has only the classes of that
+# repo.
+cp_file="$(ls "$tree"/*/cp.txt | head -1)"
 ordered() {
-    echo "$tree/framework/target/classes"
-    tr ':' '\n' < "$tree/framework/cp.txt" | grep "^$tree/.*/target/[^/]*\.jar$" |
+    echo "$(dirname "$cp_file")/target/classes"
+    tr ':' '\n' < "$cp_file" | grep "^$tree/.*/target/[^/]*\.jar$" |
         sed 's#/target/[^/]*\.jar$#/target/classes#'
     find "$tree" -type d -path '*/target/classes' | sort
 }

@@ -7,7 +7,7 @@
 # Usage: build-tck.sh <osgi source> [suite ...]
 #
 #   <osgi source>  a checkout of https://github.com/osgi/osgi at the R4.2 commit 7f0db3b
-#   suite          suites to build (default: the nine core suites)
+#   suite          suites to build (default: the nine core suites and cm, event, http, log)
 #
 # Environment:
 #   BUILD          output folder (default: ../build)
@@ -26,7 +26,8 @@ shift
 suites=("$@")
 if [ ${#suites[@]} -eq 0 ]; then
     suites=(framework framework.launch framework.secure framework.launch.secure
-            packageadmin startlevel permissionadmin condpermadmin url)
+            packageadmin startlevel permissionadmin condpermadmin url
+            cm event http log)
 fi
 build="${BUILD:-$here/../build}"
 java11="${JAVA11_HOME:-$HOME/.sdkman/candidates/java/11.0.25-zulu}"

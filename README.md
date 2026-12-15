@@ -10,7 +10,7 @@ coverage that the TCK gives.
 | `runner/TckRunner.java` | Runs one TCK test class in a JVM and prints one line per test |
 | `scripts/build-tck.sh` | Builds the TCK suites from the OSGi source, and compiles the runner |
 | `scripts/build-runner.sh` | Compiles the runner against a built TCK |
-| `scripts/build-papoose.sh` | Exports and builds a papoose-core tree for a TCK run |
+| `scripts/build-papoose.sh` | Exports and builds a tree of a Papoose repo for a TCK run |
 | `scripts/run.py` | Runs TCK suites against a tree and writes one results file |
 | `scripts/status.py` | Writes a `STATUS.md` summary from a results file |
 | `scripts/get-jacoco.sh` | Gets the JaCoCo agent and command line jars |
@@ -47,6 +47,17 @@ python3 -I scripts/run.py 6be62f9 --checks ~/p5e/checks --status ~/p5e/STATUS.md
 scripts/coverage.sh 6be62f9
 ```
 
+A compendium repo needs a papoose-core tree, which `build-papoose.sh` installs in the Maven
+local repository `build/m2` first:
+
+```sh
+scripts/build-papoose.sh ~/p5e/papoose-core papoose-core
+scripts/build-papoose.sh ~/p5e/papoose-log papoose-log
+python3 -I scripts/run.py papoose-log --project papoose-log --core papoose-core \
+    --checks build/checks --jacoco-agent build/jacoco/org.jacoco.agent-0.8.16-runtime.jar
+scripts/coverage.sh papoose-log
+```
+
 `run.py --secure` runs only the secure and permission suites with a security manager. Its
 coverage goes to `build/coverage/<name>-sm.exec`, and `coverage.sh` merges it.
 
@@ -59,19 +70,21 @@ coverage goes to `build/coverage/<name>-sm.exec`, and `coverage.sh` merges it.
 {"repo": "papoose-core", "commit": "<commit>"}
 ```
 
-A papoose-core event runs all the core suites against papoose-core `master`. Events from other
-repos run nothing yet. The cache holds the built TCK suites, with a key from the OSGi commit and
-`scripts/build-tck.sh`. A run on `main` replaces the project's folder on the `gh-pages` branch:
+A papoose-core event, a push and a manual start run the suites of all five repos against their
+`master` branches. An event from a compendium repo runs the suite of that repo. The cache holds
+the built TCK suites, with a key from the OSGi commit and `scripts/build-tck.sh`. A run on
+`main` replaces the folder of each tested project on the `gh-pages` branch, for example
+`papoose-log/`:
 
 | File | Contents |
 |---|---|
-| `papoose-core/STATUS.md` | The results summary |
-| `papoose-core/<time>-papoose-core-<commit>.tsv` | The results |
-| `papoose-core/coverage.json` | The shields.io endpoint file for the coverage badge |
-| `papoose-core/coverage.txt` | The line and branch coverage |
+| `STATUS.md` | The results summary |
+| `<time>-<project>-<commit>.tsv` | The results |
+| `coverage.json` | The shields.io endpoint file for the coverage badge |
+| `coverage.txt` | The line and branch coverage |
 
-The HTML coverage report is in the run's `papoose-core` artifact. GitHub Pages must publish
-from the root of the `gh-pages` branch. The badge:
+The HTML coverage report is in the run's `coverage-<project>` artifact. GitHub Pages must
+publish from the root of the `gh-pages` branch. The badge of papoose-core:
 
 ```markdown
 ![TCK coverage](https://img.shields.io/endpoint?url=https://papoose.github.io/papoose-tck/papoose-core/coverage.json)
@@ -91,7 +104,16 @@ API. Without the agent, it does nothing.
 
 ## Scope
 
-The runner and its settings cover the nine core suites: framework, framework.launch,
-framework.secure, framework.launch.secure, packageadmin, startlevel, permissionadmin,
-condpermadmin and url. The compendium suites for the other Papoose repos need their service
-bundles and settings, which come later.
+| Project | Suites |
+|---|---|
+| papoose-core | framework, framework.launch, framework.secure, framework.launch.secure, packageadmin, startlevel, permissionadmin, condpermadmin, url |
+| papoose-config | cm |
+| papoose-event | event |
+| papoose-http | http |
+| papoose-log | log |
+
+The service bundles of the compendium repos have no bundle activator. So `run.py` puts the
+service jar and its dependencies on the classpath, starts the service as a Papoose boot level
+service, and exports the service API packages from the system bundle. papoose-config has no
+boot level service, so the cm suite finds no Configuration Admin service. The compendium suites
+run without the Papoose URL handlers service, which the url suite tests.

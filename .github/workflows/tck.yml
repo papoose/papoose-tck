@@ -5,8 +5,9 @@
 # and a coverage badge file per project to the gh-pages branch.
 #
 # A Papoose repo starts a run with a repository_dispatch event of type papoose-push and the
-# client_payload {"repo": "<repo name>", "commit": "<commit>"}. A papoose-core change runs all
-# the core suites. The compendium suites come later.
+# client_payload {"repo": "<repo name>", "commit": "<commit>"}. A papoose-core change, a push
+# and a manual start run the suites of all the repos. A change in a compendium repo runs the
+# suite of that repo.
 
 name: TCK
 
@@ -28,26 +29,56 @@ concurrency:
 env:
   OSGI_COMMIT: 7f0db3bb6dfc444c2604b09e540f965df7ab8b29
   JACOCO_VERSION: 0.8.16
+  # The builds use ~/.m2/repository, which setup-java caches.
+  MAVEN_REPO_LOCAL: ''
 
 jobs:
-  core:
-    if: github.event_name != 'repository_dispatch' || github.event.client_payload.repo == 'papoose-core'
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    permissions:
-      contents: write
+    outputs:
+      core: ${{ steps.plan.outputs.core }}
+      cmpn: ${{ steps.plan.outputs.cmpn }}
+    steps:
+      - id: plan
+        env:
+          REPO: ${{ github.event.client_payload.repo }}
+        run: |
+          all='["papoose-config","papoose-event","papoose-http","papoose-log"]'
+          if [ "$GITHUB_EVENT_NAME" != repository_dispatch ] || [ "$REPO" = papoose-core ]; then
+              core=true cmpn="$all"
+          else
+              case "$REPO" in
+                  papoose-config|papoose-event|papoose-http|papoose-log)
+                      core=false cmpn="[\"$REPO\"]" ;;
+                  *)
+                      core=false cmpn='[]' ;;
+              esac
+          fi
+          echo "core=$core" >> "$GITHUB_OUTPUT"
+          echo "cmpn=$cmpn" >> "$GITHUB_OUTPUT"
+          echo "papoose-core: $core, compendium: $cmpn"
+
+  # Builds the TCK suites once for each key. The other jobs restore them from the cache.
+  tck:
+    needs: plan
+    if: needs.plan.outputs.core == 'true' || needs.plan.outputs.cmpn != '[]'
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check out papoose-core
-        uses: actions/checkout@v7
+      - name: Restore the TCK build
+        id: tck
+        uses: actions/cache@v6
         with:
-          repository: papoose/papoose-core
-          ref: master
-          path: build/src/papoose-core
-          persist-credentials: false
+          path: &tck-files |
+            build/tck/cnf/keystore
+            build/tck/cnf/repo/osgi.core
+            build/tck/licensed/repo/com.springsource.junit
+            build/tck/org.osgi.test.cases.*/generated
+          key: &tck-key tck-${{ env.OSGI_COMMIT }}-${{ hashFiles('scripts/build-tck.sh') }}
 
       - name: Set up JDK 11 for the TCK build
+        if: steps.tck.outputs.cache-hit != 'true'
         id: java11
         uses: actions/setup-java@v6
         with:
@@ -56,24 +87,11 @@ jobs:
           set-default: false
 
       - name: Set up JDK 17
+        if: steps.tck.outputs.cache-hit != 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
-          cache: maven
-          cache-dependency-path: build/src/papoose-core/**/pom.xml
-
-      # Only the files that run.py reads, not the whole copy of the OSGi source.
-      - name: Restore the TCK build
-        id: tck
-        uses: actions/cache@v6
-        with:
-          path: |
-            build/tck/cnf/keystore
-            build/tck/cnf/repo/osgi.core
-            build/tck/licensed/repo/com.springsource.junit
-            build/tck/org.osgi.test.cases.*/generated
-          key: tck-${{ env.OSGI_COMMIT }}-${{ hashFiles('scripts/build-tck.sh') }}
 
       - name: Check out the OSGi TCK source
         if: steps.tck.outputs.cache-hit != 'true'
@@ -92,6 +110,36 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -q -y --no-install-recommends ant
           scripts/build-tck.sh build/src/osgi
+
+  core:
+    needs: [plan, tck]
+    if: needs.plan.outputs.core == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out papoose-core
+        uses: actions/checkout@v7
+        with:
+          repository: papoose/papoose-core
+          ref: master
+          path: build/src/papoose-core
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: build/src/papoose-core/**/pom.xml
+
+      - name: Restore the TCK build
+        uses: actions/cache/restore@v6
+        with:
+          path: *tck-files
+          key: *tck-key
+          fail-on-cache-miss: true
 
       - name: Build the TCK runner
         run: scripts/build-runner.sh
@@ -115,17 +163,127 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: papoose-core
+          name: site-papoose-core
+          path: build/site/papoose-core
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-papoose-core
           path: |
-            build/site/papoose-core
             build/coverage/papoose-core/html
             build/coverage/papoose-core/jacoco.xml
 
-      # gh-pages keeps one folder per project. A run replaces only the folders of its projects.
-      - name: Publish to gh-pages
-        if: github.ref == 'refs/heads/main'
+  cmpn:
+    needs: [plan, tck]
+    if: needs.plan.outputs.cmpn != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.plan.outputs.cmpn) }}
+    env:
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out papoose-core
+        uses: actions/checkout@v7
+        with:
+          repository: papoose/papoose-core
+          ref: master
+          path: build/src/papoose-core
+          persist-credentials: false
+
+      - name: Check out ${{ matrix.project }}
+        uses: actions/checkout@v7
+        with:
+          repository: papoose/${{ matrix.project }}
+          ref: master
+          path: build/src/${{ matrix.project }}
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: |
+            build/src/papoose-core/**/pom.xml
+            build/src/${{ matrix.project }}/**/pom.xml
+
+      - name: Restore the TCK build
+        uses: actions/cache/restore@v6
+        with:
+          path: *tck-files
+          key: *tck-key
+          fail-on-cache-miss: true
+
+      - name: Build the TCK runner
+        run: scripts/build-runner.sh
+
+      # The compendium build gets papoose-core from the Maven local repository.
+      - name: Build papoose-core
+        run: scripts/build-papoose.sh build/src/papoose-core papoose-core HEAD
+
+      - name: Build ${{ matrix.project }}
+        run: scripts/build-papoose.sh "build/src/$PROJECT" "$PROJECT" HEAD
+
+      - name: Run the TCK
         run: |
-          commit="$(cat build/verify/papoose-core/COMMIT)"
+          scripts/get-jacoco.sh "build/verify/$PROJECT" "$JACOCO_VERSION"
+          python3 -I scripts/run.py "$PROJECT" --project "$PROJECT" --core papoose-core \
+              --java-home "$JAVA_HOME" \
+              --checks "build/site/$PROJECT" --status "build/site/$PROJECT/STATUS.md" \
+              --jacoco-agent "build/jacoco/org.jacoco.agent-$JACOCO_VERSION-runtime.jar"
+
+      - name: Write the coverage report
+        run: |
+          scripts/coverage.sh "$PROJECT"
+          python3 -I scripts/coverage_summary.py "build/coverage/$PROJECT/jacoco.xml" \
+              --json "build/site/$PROJECT/coverage.json" > "build/site/$PROJECT/coverage.txt"
+          cat "build/site/$PROJECT/STATUS.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-${{ matrix.project }}
+          path: build/site/${{ matrix.project }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage-${{ matrix.project }}
+          path: |
+            build/coverage/${{ matrix.project }}/html
+            build/coverage/${{ matrix.project }}/jacoco.xml
+
+  # gh-pages keeps one folder per project. The publish job replaces the folders of the projects
+  # that this run tested, and keeps the others.
+  publish:
+    needs: [core, cmpn]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      # A failed job uploads no results. Its folder on gh-pages keeps the last results.
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: site-*
+          path: build/site
+
+      - name: Publish to gh-pages
+        run: |
+          projects=()
+          for d in build/site/site-*/; do
+              [ -d "$d" ] && projects+=("$(basename "$d" | sed 's/^site-//')")
+          done
+          if [ ${#projects[@]} -eq 0 ]; then
+              echo "no results to publish"
+              exit 0
+          fi
           pages=build/pages
           if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
               git fetch -q --depth 1 origin gh-pages
@@ -135,13 +293,15 @@ jobs:
               git -C "$pages" checkout -q --orphan gh-pages
               git -C "$pages" rm -rfq .
           fi
-          rm -rf "$pages/papoose-core"
-          cp -R build/site/papoose-core "$pages/"
+          for p in "${projects[@]}"; do
+              rm -rf "${pages:?}/$p"
+              cp -R "build/site/site-$p" "$pages/$p"
+          done
           git -C "$pages" add -A
           if git -C "$pages" diff --cached --quiet; then
               exit 0
           fi
           git -C "$pages" -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -q -m "Publish the papoose-core TCK results for commit $commit"
+              commit -q -m "Publish the TCK results of ${projects[*]}"
           git -C "$pages" push -q origin HEAD:refs/heads/gh-pages

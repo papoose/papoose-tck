@@ -9,11 +9,16 @@ suite, test class, test method, result, message.
 
 Usage:
   python3 -I run.py <name> [--build DIR] [--tree DIR] [--checks DIR]
-                    [--suites a,b,...] [--secure] [--java-home DIR]
-                    [--jacoco-agent JAR] [--status FILE]
+                    [--project P] [--core NAME] [--suites a,b,...] [--secure]
+                    [--java-home DIR] [--jacoco-agent JAR] [--status FILE]
 
 <name> is the Papoose tree under <build>/verify/<name>. Its COMMIT file names
 the tested commit, which goes in the name of the results file.
+
+For a compendium project, such as papoose-log, <name> is the tree of that
+repo and --core names the papoose-core tree. The service of the repo starts
+as a Papoose boot level service from the classpath, because the service
+bundles have no bundle activator.
 """
 
 import argparse
@@ -31,6 +36,28 @@ CORE_SUITES = [
     "framework", "framework.launch", "framework.secure", "framework.launch.secure",
     "packageadmin", "startlevel", "permissionadmin", "condpermadmin", "url",
 ]
+PROJECT_SUITES = {
+    "papoose-core": CORE_SUITES,
+    "papoose-config": ["cm"],
+    "papoose-event": ["event"],
+    "papoose-http": ["http"],
+    "papoose-log": ["log"],
+}
+# The compendium suites: the API packages that the system bundle exports, and the boot level
+# service class of the Papoose repo. papoose-config has no boot level service class.
+CMPN = {
+    "cm": {"packages": "org.osgi.service.cm;version=1.3", "boot": None},
+    "event": {"packages": "org.osgi.service.event;version=1.2",
+              "boot": "org.papoose.event.PapooseBootLevelService"},
+    "http": {"packages": "org.osgi.service.http;version=1.2,javax.servlet;version=2.5,javax.servlet.http;version=2.5",
+             "boot": "org.papoose.http.PapooseBootLevelService"},
+    "log": {"packages": "org.osgi.service.log;version=1.3",
+            "boot": "org.papoose.log.PapooseBootLevelService"},
+}
+# Jars of a compendium module classpath that the TCK JVM must not get: test libraries, and the
+# papoose-core and OSGi core jars, which come from the papoose-core tree.
+EXCLUDED_JARS = ("/junit/", "/hamcrest", "/mockito", "/bytebuddy/", "/objenesis/",
+                 "/org/papoose/core/", "/org/osgi/org.osgi.core/")
 
 
 def parse_args():
@@ -42,8 +69,10 @@ def parse_args():
     p.add_argument("--tree", help="the Papoose tree (default: <build>/verify/<name>)")
     p.add_argument("--checks", default=os.path.join(os.getcwd(), "checks"), help="folder for the results file (default: ./checks)")
     p.add_argument("--status", help="STATUS.md to write from the results (default: none)")
-    p.add_argument("--project", default="papoose-core", help="project name in the results file name")
-    p.add_argument("--suites", default=",".join(CORE_SUITES), help="comma-separated suites (default: the nine core suites)")
+    p.add_argument("--project", default="papoose-core", choices=sorted(PROJECT_SUITES),
+                   help="the Papoose repo of the tree (default: papoose-core)")
+    p.add_argument("--core", help="the papoose-core tree under <build>/verify/, for a compendium project")
+    p.add_argument("--suites", help="comma-separated suites (default: the suites of the project)")
     p.add_argument("--secure", action="store_true", help="run only the secure and permission suites, with a security manager")
     p.add_argument("--java-home", default=os.environ.get("TCK_JAVA_HOME", os.path.expanduser("~/.sdkman/candidates/java/17.0.12-oracle")),
                    help="JDK that runs the tests (default: $TCK_JAVA_HOME, or the SDKMAN JDK 17)")
@@ -51,6 +80,9 @@ def parse_args():
     p.add_argument("--timeout", type=int, default=600, help="seconds for each test class JVM (default: 600)")
     args = p.parse_args()
     args.secure = args.secure or args.legacy_secure is not None
+    if args.project != "papoose-core" and not args.core:
+        p.error("--core is required for " + args.project)
+    args.suites = args.suites or ",".join(PROJECT_SUITES[args.project])
     return args
 
 
@@ -74,6 +106,10 @@ def suite_config(tck):
         "permissionadmin": ("fw", secure),
         "condpermadmin": ("fw", secure),
         "url": ("fw", {}),
+        "cm": ("fw", secure),
+        "event": ("fw", {}),
+        "http": ("fw", {"org.osgi.service.http.port": "8080", "org.osgi.service.http.hostname": "127.0.0.1"}),
+        "log": ("fw", {}),
     }
     return base, suites
 
@@ -87,8 +123,17 @@ def papoose_props(suite):
              "url-handlers": "URLStreamHandlerServiceImpl", "permission-admin": "PermissionAdminImpl"}
     if suite == "condpermadmin":
         impls["cnd-perm-admin"] = "ConditionalPermissionAdminImpl"
-    props["org.papoose.service.boot"] = ",".join(impls)
+    if suite in CMPN:
+        # The URL handlers service of Papoose gives no handler for the protocols of the JVM,
+        # such as http. The url suite tests that service.
+        del props["org.papoose.service.boot.urlHandlers"], impls["url-handlers"]
     props.update({k: "org.papoose.core." + v for k, v in impls.items()})
+    if suite in CMPN:
+        props["tck.extra.packages"] += "," + CMPN[suite]["packages"]
+        if CMPN[suite]["boot"]:
+            impls["cmpn-service"] = None
+            props["cmpn-service"] = CMPN[suite]["boot"]
+    props["org.papoose.service.boot"] = ",".join(impls)
     return props
 
 
@@ -101,13 +146,14 @@ def main():
     java = os.path.join(args.java_home, "bin", "java")
 
     junit = glob.glob(tck + "/licensed/repo/com.springsource.junit/*3.8*.jar")[0]
-    cp = open(tree + "/framework/cp.txt").read().strip().split(":")
-    classpath = [build + "/runner"] + glob.glob(tree + "/framework/target/framework-*.jar") + [
+    core_tree = tree if args.project == "papoose-core" else build + "/verify/" + args.core
+    cp = open(core_tree + "/framework/cp.txt").read().strip().split(":")
+    classpath = [build + "/runner"] + glob.glob(core_tree + "/framework/target/framework-*.jar") + [
         c for c in cp if "junit" not in c and "hamcrest" not in c]
-    try:
-        commit = open(tree + "/COMMIT").read().strip()
-    except FileNotFoundError:
-        sys.exit("missing " + tree + "/COMMIT: write the tested commit hash into it")
+    if args.project != "papoose-core":
+        classpath += module_classpath(tree, classpath)
+    commit = read_commit(tree)
+    core_commit = read_commit(core_tree)
 
     agent = []
     if args.jacoco_agent:
@@ -165,7 +211,32 @@ def main():
             print(suite, dict(count), flush=True)
 
     if args.status:
-        subprocess.run([sys.executable, "-I", os.path.join(HERE, "status.py"), report_path, "--out", args.status], check=True)
+        cmd = [sys.executable, "-I", os.path.join(HERE, "status.py"), report_path, "--out", args.status,
+               "--suites", ",".join(PROJECT_SUITES[args.project])]
+        if args.project != "papoose-core":
+            cmd += ["--core-commit", core_commit]
+        subprocess.run(cmd, check=True)
+
+
+def read_commit(tree):
+    """Returns the commit in the COMMIT file of a tree."""
+    try:
+        return open(tree + "/COMMIT").read().strip()
+    except FileNotFoundError:
+        sys.exit("missing " + tree + "/COMMIT: write the tested commit hash into it")
+
+
+def module_classpath(tree, classpath):
+    """Returns the module jar of a compendium tree and the jars of its cp.txt that the TCK JVM needs."""
+    cp_files = glob.glob(tree + "/*/cp.txt")
+    if len(cp_files) != 1:
+        sys.exit("expected one <module>/cp.txt in " + tree + ", found " + str(len(cp_files)))
+    module = os.path.dirname(cp_files[0])
+    jars = [j for j in glob.glob(module + "/target/*.jar") if not j.endswith(("-sources.jar", "-tests.jar"))]
+    if len(jars) != 1:
+        sys.exit("expected one jar in " + module + "/target, found " + str(len(jars)))
+    cp = open(cp_files[0]).read().strip().split(":")
+    return jars + [c for c in cp if c not in classpath and not any(x in c for x in EXCLUDED_JARS)]
 
 
 def record(log_path, suite, cls, rc, count, report):
