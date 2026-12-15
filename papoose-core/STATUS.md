@@ -1,12 +1,12 @@
 # TCK status
 
-Last run: 2026-12-15 05:34:17 UTC
-papoose-core commit: eb06e6a
-Results: `20261215T053417Z-papoose-core-eb06e6a.tsv`
+Last run: 2026-12-15 06:01:15 UTC
+papoose-core commit: 9738eeb
+Results: `20261215T060115Z-papoose-core-9738eeb.tsv`
 
 | Suite | Passed | Failed | Errors | Timeouts | Not run | Classes not loaded |
 |---|---:|---:|---:|---:|---:|---:|
-| framework | 157 | 45 | 66 | 0 | 0 | 0 |
+| framework | 159 | 44 | 65 | 0 | 0 | 0 |
 | framework.launch | 3 | 0 | 11 | 0 | 0 | 0 |
 | framework.secure | 59 | 74 | 2 | 0 | 0 | 0 |
 | framework.launch.secure | 0 | 1 | 1 | 0 | 0 | 0 |
@@ -15,6 +15,6 @@ Results: `20261215T053417Z-papoose-core-eb06e6a.tsv`
 | permissionadmin | 1 | 20 | 0 | 0 | 0 | 0 |
 | condpermadmin | 0 | 0 | 0 | 0 | 0 | 4 |
 | url | 1 | 0 | 7 | 0 | 0 | 0 |
-| **Total** | **225** | **150** | **99** | **3** | **0** | **4** |
+| **Total** | **227** | **149** | **98** | **3** | **0** | **4** |
 
-225 of 477 tests that ran passed.
+227 of 477 tests that ran passed.
