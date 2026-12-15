@@ -44,10 +44,11 @@ def main():
             lg = counters(g).get("LINE", (0, 0))
             print(f"  {g.get('name'):<40} {percent(lg):5.1f}%  ({lg[0]} of {lg[1]})")
     if args.json:
-        value = percent(line)
+        # The color comes from the value that the badge shows.
+        value = round(percent(line))
         color = "red" if value < 50 else "yellow" if value < 75 else "green"
         with open(args.json, "w") as f:
-            json.dump({"schemaVersion": 1, "label": "TCK coverage", "message": f"{value:.0f}%", "color": color}, f)
+            json.dump({"schemaVersion": 1, "label": "TCK coverage", "message": f"{value}%", "color": color}, f)
 
 
 if __name__ == "__main__":
