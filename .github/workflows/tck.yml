@@ -1,0 +1,147 @@
+# SPDX-FileCopyrightText: the original author or authors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Runs the OSGi TCK against the master branch of the Papoose repos, and publishes the results
+# and a coverage badge file per project to the gh-pages branch.
+#
+# A Papoose repo starts a run with a repository_dispatch event of type papoose-push and the
+# client_payload {"repo": "<repo name>", "commit": "<commit>"}. A papoose-core change runs all
+# the core suites. The compendium suites come later.
+
+name: TCK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [papoose-push]
+
+permissions:
+  contents: read
+
+# One run at a time, so that the pushes to gh-pages do not race.
+concurrency:
+  group: tck
+  cancel-in-progress: false
+
+env:
+  OSGI_COMMIT: 7f0db3bb6dfc444c2604b09e540f965df7ab8b29
+  JACOCO_VERSION: 0.8.16
+
+jobs:
+  core:
+    if: github.event_name != 'repository_dispatch' || github.event.client_payload.repo == 'papoose-core'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out papoose-core
+        uses: actions/checkout@v7
+        with:
+          repository: papoose/papoose-core
+          ref: master
+          path: build/src/papoose-core
+          persist-credentials: false
+
+      - name: Set up JDK 11 for the TCK build
+        id: java11
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '11'
+          set-default: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: build/src/papoose-core/**/pom.xml
+
+      # Only the files that run.py reads, not the whole copy of the OSGi source.
+      - name: Restore the TCK build
+        id: tck
+        uses: actions/cache@v6
+        with:
+          path: |
+            build/tck/cnf/keystore
+            build/tck/cnf/repo/osgi.core
+            build/tck/licensed/repo/com.springsource.junit
+            build/tck/org.osgi.test.cases.*/generated
+          key: tck-${{ env.OSGI_COMMIT }}-${{ hashFiles('scripts/build-tck.sh') }}
+
+      - name: Check out the OSGi TCK source
+        if: steps.tck.outputs.cache-hit != 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: osgi/osgi
+          ref: ${{ env.OSGI_COMMIT }}
+          path: build/src/osgi
+          persist-credentials: false
+
+      - name: Build the TCK
+        if: steps.tck.outputs.cache-hit != 'true'
+        env:
+          JAVA11_HOME: ${{ steps.java11.outputs.path }}
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y --no-install-recommends ant
+          scripts/build-tck.sh build/src/osgi
+
+      - name: Build the TCK runner
+        run: scripts/build-runner.sh
+
+      - name: Build papoose-core
+        run: scripts/build-papoose.sh build/src/papoose-core papoose-core HEAD
+
+      - name: Run the TCK
+        run: |
+          scripts/get-jacoco.sh build/verify/papoose-core "$JACOCO_VERSION"
+          python3 -I scripts/run.py papoose-core --java-home "$JAVA_HOME" \
+              --checks build/site/papoose-core --status build/site/papoose-core/STATUS.md \
+              --jacoco-agent "build/jacoco/org.jacoco.agent-$JACOCO_VERSION-runtime.jar"
+
+      - name: Write the coverage report
+        run: |
+          scripts/coverage.sh papoose-core
+          python3 -I scripts/coverage_summary.py build/coverage/papoose-core/jacoco.xml \
+              --json build/site/papoose-core/coverage.json > build/site/papoose-core/coverage.txt
+          cat build/site/papoose-core/STATUS.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: papoose-core
+          path: |
+            build/site/papoose-core
+            build/coverage/papoose-core/html
+            build/coverage/papoose-core/jacoco.xml
+
+      # gh-pages keeps one folder per project. A run replaces only the folders of its projects.
+      - name: Publish to gh-pages
+        if: github.ref == 'refs/heads/main'
+        run: |
+          commit="$(cat build/verify/papoose-core/COMMIT)"
+          pages=build/pages
+          if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
+              git fetch -q --depth 1 origin gh-pages
+              git worktree add -q --detach "$pages" FETCH_HEAD
+          else
+              git worktree add -q --detach "$pages"
+              git -C "$pages" checkout -q --orphan gh-pages
+              git -C "$pages" rm -rfq .
+          fi
+          rm -rf "$pages/papoose-core"
+          cp -R build/site/papoose-core "$pages/"
+          git -C "$pages" add -A
+          if git -C "$pages" diff --cached --quiet; then
+              exit 0
+          fi
+          git -C "$pages" -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "Publish the papoose-core TCK results for commit $commit"
+          git -C "$pages" push -q origin HEAD:refs/heads/gh-pages
