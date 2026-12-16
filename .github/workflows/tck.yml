@@ -21,11 +21,6 @@ on:
 permissions:
   contents: read
 
-# One run at a time, so that the pushes to gh-pages do not race.
-concurrency:
-  group: tck
-  cancel-in-progress: false
-
 env:
   OSGI_COMMIT: 7f0db3bb6dfc444c2604b09e540f965df7ab8b29
   JACOCO_VERSION: 0.8.16
@@ -164,7 +159,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: site-papoose-core
-          path: build/site/papoose-core
+          path: build/site
 
       - uses: actions/upload-artifact@v7
         with:
@@ -247,7 +242,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: site-${{ matrix.project }}
-          path: build/site/${{ matrix.project }}
+          path: build/site
 
       - uses: actions/upload-artifact@v7
         with:
@@ -257,7 +252,9 @@ jobs:
             build/coverage/${{ matrix.project }}/jacoco.xml
 
   # gh-pages keeps one folder per project. The publish job replaces the folders of the projects
-  # that this run tested, and keeps the others.
+  # that this run tested, and keeps the others. Runs can overlap: when the push fails because
+  # another run pushed first, the job starts again from the new gh-pages. A folder with results
+  # from a later run start keeps them.
   publish:
     needs: [core, cmpn]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
@@ -267,41 +264,62 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # A failed job uploads no results. Its folder on gh-pages keeps the last results.
+      # Each site artifact holds one project folder. A failed job uploads no results. Its folder
+      # on gh-pages keeps the last results.
       - uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           pattern: site-*
           path: build/site
+          merge-multiple: true
 
       - name: Publish to gh-pages
         run: |
           projects=()
-          for d in build/site/site-*/; do
-              [ -d "$d" ] && projects+=("$(basename "$d" | sed 's/^site-//')")
+          for d in build/site/*/; do
+              [ -d "$d" ] && projects+=("$(basename "$d")")
           done
           if [ ${#projects[@]} -eq 0 ]; then
               echo "no results to publish"
               exit 0
           fi
           pages=build/pages
-          if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
-              git fetch -q --depth 1 origin gh-pages
-              git worktree add -q --detach "$pages" FETCH_HEAD
-          else
-              git worktree add -q --detach "$pages"
-              git -C "$pages" checkout -q --orphan gh-pages
-              git -C "$pages" rm -rfq .
-          fi
-          for p in "${projects[@]}"; do
-              rm -rf "${pages:?}/$p"
-              cp -R "build/site/site-$p" "$pages/$p"
+          for attempt in 1 2 3 4 5; do
+              rm -rf "$pages"
+              git worktree prune
+              if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
+                  git fetch -q --depth 1 origin gh-pages
+                  git worktree add -q --detach "$pages" FETCH_HEAD
+              else
+                  git worktree add -q --detach "$pages"
+                  git -C "$pages" checkout -q --orphan gh-pages
+                  git -C "$pages" rm -rfq .
+              fi
+              published=()
+              for p in "${projects[@]}"; do
+                  # Results file names start with the UTC start time of the run.
+                  new="$(basename build/site/"$p"/*.tsv)"
+                  old="$(cd "$pages" && ls "$p"/*.tsv 2> /dev/null | head -1)" || true
+                  old="${old##*/}"
+                  if [[ -n "$old" && "$old" > "$new" ]]; then
+                      echo "$p: keep $old, which is later than $new"
+                      continue
+                  fi
+                  rm -rf "${pages:?}/$p"
+                  cp -R "build/site/$p" "$pages/$p"
+                  published+=("$p")
+              done
+              git -C "$pages" add -A
+              if git -C "$pages" diff --cached --quiet; then
+                  exit 0
+              fi
+              git -C "$pages" -c user.name='github-actions[bot]' \
+                  -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                  commit -q -m "Publish the TCK results of ${published[*]}"
+              if git -C "$pages" push -q origin HEAD:refs/heads/gh-pages; then
+                  exit 0
+              fi
+              echo "push failed, attempt $attempt of 5"
+              sleep $((attempt * 5))
           done
-          git -C "$pages" add -A
-          if git -C "$pages" diff --cached --quiet; then
-              exit 0
-          fi
-          git -C "$pages" -c user.name='github-actions[bot]' \
-              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -q -m "Publish the TCK results of ${projects[*]}"
-          git -C "$pages" push -q origin HEAD:refs/heads/gh-pages
+          exit 1
