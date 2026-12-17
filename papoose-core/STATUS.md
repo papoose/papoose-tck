@@ -1,8 +1,8 @@
 # TCK status
 
-Last run: 2026-12-17 01:02:33 UTC
+Last run: 2026-12-17 01:12:44 UTC
 papoose-core commit: 89d0d6a
-Results: `20261217T010233Z-papoose-core-89d0d6a.tsv`
+Results: `20261217T011244Z-papoose-core-89d0d6a.tsv`
 
 | Suite | Passed | Failed | Errors | Timeouts | Not run | Classes not loaded |
 |---|---:|---:|---:|---:|---:|---:|
