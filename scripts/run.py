@@ -11,6 +11,7 @@ Usage:
   python3 -I run.py <name> [--build DIR] [--tree DIR] [--checks DIR]
                     [--project P] [--core NAME] [--suites a,b,...] [--secure]
                     [--java-home DIR] [--jacoco-agent JAR] [--status FILE]
+                    [--badge FILE]
 
 <name> is the Papoose tree under <build>/verify/<name>. Its COMMIT file names
 the tested commit, which goes in the name of the results file.
@@ -69,6 +70,7 @@ def parse_args():
     p.add_argument("--tree", help="the Papoose tree (default: <build>/verify/<name>)")
     p.add_argument("--checks", default=os.path.join(os.getcwd(), "checks"), help="folder for the results file (default: ./checks)")
     p.add_argument("--status", help="STATUS.md to write from the results (default: none)")
+    p.add_argument("--badge", help="shields.io endpoint file for the pass rate, with --status (default: none)")
     p.add_argument("--project", default="papoose-core", choices=sorted(PROJECT_SUITES),
                    help="the Papoose repo of the tree (default: papoose-core)")
     p.add_argument("--core", help="the papoose-core tree under <build>/verify/, for a compendium project")
@@ -215,6 +217,8 @@ def main():
                "--suites", ",".join(PROJECT_SUITES[args.project])]
         if args.project != "papoose-core":
             cmd += ["--core-commit", core_commit]
+        if args.badge:
+            cmd += ["--json", args.badge]
         subprocess.run(cmd, check=True)
 
 

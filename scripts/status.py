@@ -4,12 +4,17 @@
 """Writes a STATUS.md summary from one TCK results file.
 
 Usage:
-  python3 -I status.py <results file> --out STATUS.md
+  python3 -I status.py <results file> --out STATUS.md [--json FILE]
+
+--json writes the pass rate as a shields.io endpoint file, for a badge. The rate counts every
+test of the results file: a class that did not load counts as one test, and a NOT_RUN row
+counts as the number of tests in its message.
 """
 
 import argparse
 import collections
 import datetime
+import json
 import os
 import re
 
@@ -27,6 +32,7 @@ def main():
     p.add_argument("--out", required=True, help="the STATUS.md file to write")
     p.add_argument("--suites", default=",".join(KNOWN_SUITES), help="suites a full run has (default: the nine core suites)")
     p.add_argument("--core-commit", help="the papoose-core commit of a compendium run")
+    p.add_argument("--json", help="write a shields.io endpoint file for the pass rate")
     args = p.parse_args()
 
     # <UTC start time>-<project>-<commit>.tsv; the commit can contain "-", as in 57a0ff8-dirty
@@ -60,6 +66,13 @@ def main():
     out += ["", f"{total['PASS']} of {ran} tests that ran passed.", ""]
     with open(args.out, "w") as f:
         f.write("\n".join(out))
+    if args.json:
+        tests = sum(total[k] for k in COLUMNS)
+        # The color comes from the rounded percent, as in coverage_summary.py.
+        value = round(100.0 * total["PASS"] / tests) if tests else 0
+        color = "red" if value < 50 else "yellow" if value < 75 else "green"
+        with open(args.json, "w") as f:
+            json.dump({"schemaVersion": 1, "label": "TCK", "message": f"{total['PASS']} of {tests} passed", "color": color}, f)
 
 
 if __name__ == "__main__":

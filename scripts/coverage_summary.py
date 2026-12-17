@@ -6,7 +6,8 @@
 Usage:
   python3 -I coverage_summary.py jacoco.xml [--json FILE]
 
---json writes the total line coverage as a shields.io endpoint file, for a badge.
+--json writes the total line coverage as a shields.io endpoint file, for a badge. --label sets
+the label of the badge.
 """
 
 import argparse
@@ -31,6 +32,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("report")
     p.add_argument("--json", help="write a shields.io endpoint file for the line coverage")
+    p.add_argument("--label", default="TCK coverage", help="the badge label (default: TCK coverage)")
     args = p.parse_args()
 
     root = ET.parse(args.report).getroot()
@@ -48,7 +50,7 @@ def main():
         value = round(percent(line))
         color = "red" if value < 50 else "yellow" if value < 75 else "green"
         with open(args.json, "w") as f:
-            json.dump({"schemaVersion": 1, "label": "TCK coverage", "message": f"{value}%", "color": color}, f)
+            json.dump({"schemaVersion": 1, "label": args.label, "message": f"{value}%", "color": color}, f)
 
 
 if __name__ == "__main__":

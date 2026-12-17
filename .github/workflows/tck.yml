@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # Runs the OSGi TCK against the master branch of the Papoose repos, and publishes the results
-# and a coverage badge file per project to the gh-pages branch.
+# and two badge files per project to the gh-pages branch: the TCK pass rate, and the coverage of
+# the TCK and the Maven tests of the repo.
 #
 # A Papoose repo starts a run with a repository_dispatch event of type papoose-push and the
 # client_payload {"repo": "<repo name>", "commit": "<commit>"}. A papoose-core change, a push
@@ -147,12 +148,18 @@ jobs:
           scripts/get-jacoco.sh build/verify/papoose-core "$JACOCO_VERSION"
           python3 -I scripts/run.py papoose-core --java-home "$JAVA_HOME" \
               --checks build/site/papoose-core --status build/site/papoose-core/STATUS.md \
+              --badge build/site/papoose-core/tck.json \
               --jacoco-agent "build/jacoco/org.jacoco.agent-$JACOCO_VERSION-runtime.jar"
+
+      - name: Run the Maven tests
+        run: scripts/unit-tests.sh papoose-core > build/coverage/papoose-core-tests.txt
 
       - name: Write the coverage report
         run: |
-          scripts/coverage.sh papoose-core
+          mapfile -t tests < build/coverage/papoose-core-tests.txt
+          scripts/coverage.sh papoose-core build/coverage/papoose-core.exec "${tests[@]}"
           python3 -I scripts/coverage_summary.py build/coverage/papoose-core/jacoco.xml \
+              --label 'TCK + tests coverage' \
               --json build/site/papoose-core/coverage.json > build/site/papoose-core/coverage.txt
           cat build/site/papoose-core/STATUS.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -167,6 +174,7 @@ jobs:
           path: |
             build/coverage/papoose-core/html
             build/coverage/papoose-core/jacoco.xml
+            build/coverage/papoose-core-tests.log
 
   cmpn:
     needs: [plan, tck]
@@ -230,12 +238,18 @@ jobs:
           python3 -I scripts/run.py "$PROJECT" --project "$PROJECT" --core papoose-core \
               --java-home "$JAVA_HOME" \
               --checks "build/site/$PROJECT" --status "build/site/$PROJECT/STATUS.md" \
+              --badge "build/site/$PROJECT/tck.json" \
               --jacoco-agent "build/jacoco/org.jacoco.agent-$JACOCO_VERSION-runtime.jar"
+
+      - name: Run the Maven tests
+        run: scripts/unit-tests.sh "$PROJECT" > "build/coverage/$PROJECT-tests.txt"
 
       - name: Write the coverage report
         run: |
-          scripts/coverage.sh "$PROJECT"
+          mapfile -t tests < "build/coverage/$PROJECT-tests.txt"
+          scripts/coverage.sh "$PROJECT" "build/coverage/$PROJECT.exec" "${tests[@]}"
           python3 -I scripts/coverage_summary.py "build/coverage/$PROJECT/jacoco.xml" \
+              --label 'TCK + tests coverage' \
               --json "build/site/$PROJECT/coverage.json" > "build/site/$PROJECT/coverage.txt"
           cat "build/site/$PROJECT/STATUS.md" >> "$GITHUB_STEP_SUMMARY"
 
@@ -250,6 +264,7 @@ jobs:
           path: |
             build/coverage/${{ matrix.project }}/html
             build/coverage/${{ matrix.project }}/jacoco.xml
+            build/coverage/${{ matrix.project }}-tests.log
 
   # gh-pages keeps one folder per project. The publish job replaces the folders of the projects
   # that this run tested, and keeps the others. Runs can overlap: when the push fails because

@@ -12,9 +12,10 @@ coverage that the TCK gives.
 | `scripts/build-runner.sh` | Compiles the runner against a built TCK |
 | `scripts/build-papoose.sh` | Exports and builds a tree of a Papoose repo for a TCK run |
 | `scripts/run.py` | Runs TCK suites against a tree and writes one results file |
-| `scripts/status.py` | Writes a `STATUS.md` summary from a results file |
+| `scripts/status.py` | Writes a `STATUS.md` summary and a pass rate badge file from a results file |
+| `scripts/unit-tests.sh` | Runs the Maven tests of a tree, and prints their coverage data files |
 | `scripts/get-jacoco.sh` | Gets the JaCoCo agent and command line jars |
-| `scripts/coverage.sh` | Writes a JaCoCo report from the coverage data of TCK runs |
+| `scripts/coverage.sh` | Writes a JaCoCo report from the coverage data of TCK and test runs |
 | `scripts/coverage_summary.py` | Prints the coverage of a report, and writes a badge file |
 | `.github/workflows/tck.yml` | Runs the TCK in CI and publishes the results to `gh-pages` |
 
@@ -45,7 +46,20 @@ python3 -I scripts/run.py 6be62f9 --checks ~/p5e/checks --status ~/p5e/STATUS.md
 
 # 4. Write the coverage report: build/coverage/6be62f9/html/index.html
 scripts/coverage.sh 6be62f9
+
+# 5. Or write it from the TCK and the Maven tests of the tree.
+scripts/coverage.sh 6be62f9 build/coverage/6be62f9.exec $(scripts/unit-tests.sh 6be62f9)
 ```
+
+`run.py --badge FILE` writes the pass rate as a shields.io endpoint file, for example
+`{"label": "TCK", "message": "227 of 481 passed"}`. The count has every test of the results
+file: a class that did not load counts as one test, and a `NOT_RUN` row counts as the number of
+tests in its message.
+
+`unit-tests.sh` runs `./mvnw install` in the tree, because the pax-exam tests of the `tck`
+modules get the bundles from the Maven local repository. For papoose-core it adds the `tck`
+profile. The tests use the classes that the TCK ran, so JaCoCo can merge the data. `coverage.sh`
+prints a warning when a class does not match its coverage data.
 
 A compendium repo needs a papoose-core tree, which `build-papoose.sh` installs in the Maven
 local repository `build/m2` first:
@@ -80,14 +94,16 @@ the built TCK suites, with a key from the OSGi commit and `scripts/build-tck.sh`
 |---|---|
 | `STATUS.md` | The results summary |
 | `<time>-<project>-<commit>.tsv` | The results |
-| `coverage.json` | The shields.io endpoint file for the coverage badge |
-| `coverage.txt` | The line and branch coverage |
+| `tck.json` | The shields.io endpoint file for the TCK pass rate badge |
+| `coverage.json` | The shields.io endpoint file for the coverage badge of the TCK and the Maven tests |
+| `coverage.txt` | The line and branch coverage of the TCK and the Maven tests |
 
-The HTML coverage report is in the run's `coverage-<project>` artifact. GitHub Pages must
-publish from the root of the `gh-pages` branch. The badge of papoose-core:
+The HTML coverage report and the Maven test log are in the run's `coverage-<project>` artifact.
+GitHub Pages must publish from the root of the `gh-pages` branch. The badges of papoose-core:
 
 ```markdown
-![TCK coverage](https://img.shields.io/endpoint?url=https://papoose.github.io/papoose-tck/papoose-core/coverage.json)
+![TCK](https://img.shields.io/endpoint?url=https://papoose.github.io/papoose-tck/papoose-core/tck.json)
+![Coverage](https://img.shields.io/endpoint?url=https://papoose.github.io/papoose-tck/papoose-core/coverage.json)
 ```
 
 ## Results

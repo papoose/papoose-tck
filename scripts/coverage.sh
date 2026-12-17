@@ -46,13 +46,13 @@ mkdir -p "$out/classfiles"
 # have a class with the same name, the JVM loads the copy that comes first, and the JaCoCo
 # report refuses both copies. So a folder that repeats a class of an earlier folder goes to the
 # report as a copy without it. For a compendium tree, the report has only the classes of that
-# repo.
+# repo. The modules under tck/ hold tests, and the report leaves them out.
 cp_file="$(ls "$tree"/*/cp.txt | head -1)"
 ordered() {
     echo "$(dirname "$cp_file")/target/classes"
     tr ':' '\n' < "$cp_file" | grep "^$tree/.*/target/[^/]*\.jar$" |
         sed 's#/target/[^/]*\.jar$#/target/classes#'
-    find "$tree" -type d -path '*/target/classes' | sort
+    find "$tree" -type d -path '*/target/classes' -not -path "$tree/tck/*" | sort
 }
 args=()
 seen="$out/seen.txt"
@@ -79,4 +79,9 @@ rm -f "$seen" "$out/list.txt" "$out/repeated.txt"
 
 java -jar "$cli" report "${execs[@]}" "${args[@]}" --name "$name" \
     --xml "$out/jacoco.xml" --html "$out/html" > "$out/report.log"
+# JaCoCo leaves out the data of a class whose bytes differ from the bytes that the run loaded.
+if grep -q 'does not match' "$out/report.log"; then
+    echo "warning: $(grep -c 'does not match' "$out/report.log") classes do not match their" \
+        "coverage data, see $out/report.log" >&2
+fi
 python3 -I "$here/coverage_summary.py" "$out/jacoco.xml" | tee "$out/summary.txt"
