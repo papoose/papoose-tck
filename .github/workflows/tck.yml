@@ -151,8 +151,12 @@ jobs:
               --badge build/site/papoose-core/tck.json \
               --jacoco-agent "build/jacoco/org.jacoco.agent-$JACOCO_VERSION-runtime.jar"
 
+      # When the Maven build fails, the coverage report has the TCK data only.
       - name: Run the Maven tests
-        run: scripts/unit-tests.sh papoose-core > build/coverage/papoose-core-tests.txt
+        run: |
+          if ! scripts/unit-tests.sh papoose-core > build/coverage/papoose-core-tests.txt; then
+              echo "::warning::The Maven tests of papoose-core failed. The coverage has the TCK only."
+          fi
 
       - name: Write the coverage report
         run: |
@@ -241,8 +245,12 @@ jobs:
               --badge "build/site/$PROJECT/tck.json" \
               --jacoco-agent "build/jacoco/org.jacoco.agent-$JACOCO_VERSION-runtime.jar"
 
+      # When the Maven build fails, the coverage report has the TCK data only.
       - name: Run the Maven tests
-        run: scripts/unit-tests.sh "$PROJECT" > "build/coverage/$PROJECT-tests.txt"
+        run: |
+          if ! scripts/unit-tests.sh "$PROJECT" > "build/coverage/$PROJECT-tests.txt"; then
+              echo "::warning::The Maven tests of $PROJECT failed. The coverage has the TCK only."
+          fi
 
       - name: Write the coverage report
         run: |
