@@ -17,6 +17,7 @@ coverage that the TCK gives.
 | `scripts/get-jacoco.sh` | Gets the JaCoCo agent and command line jars |
 | `scripts/coverage.sh` | Writes a JaCoCo report from the coverage data of TCK and test runs |
 | `scripts/coverage_summary.py` | Prints the coverage of a report, and writes a badge file |
+| `scripts/coveralls.sh` | Sends the coverage report of a tree to the Coveralls project of its repo |
 | `.github/workflows/tck.yml` | Runs the TCK in CI and publishes the results to `gh-pages` |
 
 All output goes to `build/`, which git ignores.
@@ -99,6 +100,12 @@ the built TCK suites, with a key from the OSGi commit and `scripts/build-tck.sh`
 | `coverage.txt` | The line and branch coverage of the TCK and the Maven tests |
 
 The HTML coverage report and the Maven test log are in the run's `coverage-<project>` artifact.
+A run on `main` also sends the coverage report to the Coveralls project of each tested repo, for
+the `master` commit that it tested. The repo token of each Coveralls project goes in a secret of
+this repo: `COVERALLS_TOKEN_PAPOOSE_CORE`, `COVERALLS_TOKEN_PAPOOSE_CONFIG`,
+`COVERALLS_TOKEN_PAPOOSE_EVENT`, `COVERALLS_TOKEN_PAPOOSE_HTTP` and `COVERALLS_TOKEN_PAPOOSE_LOG`.
+Without the secret, the run sends nothing for that repo. Coveralls counts the lines and the
+branches together, so its value is lower than the line coverage of the badge.
 GitHub Pages must publish from the root of the `gh-pages` branch. The badges of papoose-core:
 
 ```markdown

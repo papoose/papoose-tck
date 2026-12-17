@@ -3,7 +3,9 @@
 #
 # Runs the OSGi TCK against the master branch of the Papoose repos, and publishes the results
 # and two badge files per project to the gh-pages branch: the TCK pass rate, and the coverage of
-# the TCK and the Maven tests of the repo.
+# the TCK and the Maven tests of the repo. It also sends that coverage to the Coveralls project
+# of each repo, with the repo token in the secret COVERALLS_TOKEN_<REPO>, for example
+# COVERALLS_TOKEN_PAPOOSE_EVENT.
 #
 # A Papoose repo starts a run with a repository_dispatch event of type papoose-push and the
 # client_payload {"repo": "<repo name>", "commit": "<commit>"}. A papoose-core change, a push
@@ -180,6 +182,13 @@ jobs:
             build/coverage/papoose-core/jacoco.xml
             build/coverage/papoose-core-tests.log
 
+      - name: Send the coverage to Coveralls
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          COVERALLS_REPO_TOKEN: ${{ secrets.COVERALLS_TOKEN_PAPOOSE_CORE }}
+        run: scripts/coveralls.sh papoose-core build/src/papoose-core
+
   cmpn:
     needs: [plan, tck]
     if: needs.plan.outputs.cmpn != '[]'
@@ -273,6 +282,18 @@ jobs:
             build/coverage/${{ matrix.project }}/html
             build/coverage/${{ matrix.project }}/jacoco.xml
             build/coverage/${{ matrix.project }}-tests.log
+
+      - name: Send the coverage to Coveralls
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          COVERALLS_REPO_TOKEN: >-
+            ${{ matrix.project == 'papoose-config' && secrets.COVERALLS_TOKEN_PAPOOSE_CONFIG
+            || matrix.project == 'papoose-event' && secrets.COVERALLS_TOKEN_PAPOOSE_EVENT
+            || matrix.project == 'papoose-http' && secrets.COVERALLS_TOKEN_PAPOOSE_HTTP
+            || matrix.project == 'papoose-log' && secrets.COVERALLS_TOKEN_PAPOOSE_LOG
+            || '' }}
+        run: scripts/coveralls.sh "$PROJECT" "build/src/$PROJECT"
 
   # gh-pages keeps one folder per project. The publish job replaces the folders of the projects
   # that this run tested, and keeps the others. Runs can overlap: when the push fails because
