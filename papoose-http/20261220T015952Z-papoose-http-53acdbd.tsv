@@ -3,7 +3,7 @@ http	org.osgi.test.cases.http.junit.HttpTestBundle1	testSimpleServletRegistratio
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testSimpleServletUnregistration(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testOverlappingRegistrationPaths(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testUnregistringOverlapping(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
-http	org.osgi.test.cases.http.junit.HttpTestBundle1	testBundleStopping(org.osgi.test.cases.http.junit.HttpTestBundle1)	FAIL	junit.framework.ComparisonFailure: expected:<null> but was:<<html><head><title>OSGi - HTTP Service test case</title></head><body><h1>5 Uninstallation of source bundle</h1></body></html>>
+http	org.osgi.test.cases.http.junit.HttpTestBundle1	testBundleStopping(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testLongRegistrationName(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testNullServlet(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testCaseSensitivity(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	

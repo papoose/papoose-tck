@@ -1,13 +1,13 @@
 # TCK status
 
-Last run: 2026-12-19 04:25:05 UTC
+Last run: 2026-12-20 01:59:52 UTC
 papoose-http commit: 53acdbd
-papoose-core commit: cc49255
-Results: `20261219T042505Z-papoose-http-53acdbd.tsv`
+papoose-core commit: 2ac495a
+Results: `20261220T015952Z-papoose-http-53acdbd.tsv`
 
 | Suite | Passed | Failed | Errors | Timeouts | Not run | Classes not loaded |
 |---|---:|---:|---:|---:|---:|---:|
-| http | 21 | 4 | 4 | 0 | 0 | 0 |
-| **Total** | **21** | **4** | **4** | **0** | **0** | **0** |
+| http | 22 | 3 | 4 | 0 | 0 | 0 |
+| **Total** | **22** | **3** | **4** | **0** | **0** | **0** |
 
-21 of 29 tests that ran passed.
+22 of 29 tests that ran passed.
