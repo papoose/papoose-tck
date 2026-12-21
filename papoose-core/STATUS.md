@@ -1,20 +1,20 @@
 # TCK status
 
-Last run: 2026-12-20 01:59:41 UTC
-papoose-core commit: 2ac495a
-Results: `20261220T015941Z-papoose-core-2ac495a.tsv`
+Last run: 2026-12-21 08:01:51 UTC
+papoose-core commit: d53e7f2
+Results: `20261221T080151Z-papoose-core-d53e7f2.tsv`
 
 | Suite | Passed | Failed | Errors | Timeouts | Not run | Classes not loaded |
 |---|---:|---:|---:|---:|---:|---:|
-| framework | 203 | 37 | 28 | 0 | 0 | 0 |
-| framework.launch | 3 | 0 | 11 | 0 | 0 | 0 |
-| framework.secure | 90 | 45 | 0 | 0 | 0 | 0 |
-| framework.launch.secure | 0 | 1 | 1 | 0 | 0 | 0 |
-| packageadmin | 13 | 6 | 0 | 0 | 0 | 0 |
+| framework | 207 | 36 | 25 | 0 | 0 | 0 |
+| framework.launch | 12 | 0 | 2 | 0 | 0 | 0 |
+| framework.secure | 108 | 26 | 1 | 0 | 0 | 0 |
+| framework.launch.secure | 1 | 1 | 0 | 0 | 0 | 0 |
+| packageadmin | 16 | 3 | 0 | 0 | 0 | 0 |
 | startlevel | 9 | 1 | 0 | 0 | 0 | 0 |
-| permissionadmin | 1 | 20 | 0 | 0 | 0 | 0 |
+| permissionadmin | 8 | 13 | 0 | 0 | 0 | 0 |
 | condpermadmin | 0 | 0 | 0 | 0 | 0 | 4 |
 | url | 1 | 0 | 7 | 0 | 0 | 0 |
-| **Total** | **320** | **110** | **47** | **0** | **0** | **4** |
+| **Total** | **362** | **80** | **35** | **0** | **0** | **4** |
 
-320 of 477 tests that ran passed.
+362 of 477 tests that ran passed.

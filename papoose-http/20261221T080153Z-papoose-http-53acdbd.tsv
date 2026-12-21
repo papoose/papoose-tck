@@ -8,9 +8,9 @@ http	org.osgi.test.cases.http.junit.HttpTestBundle1	testLongRegistrationName(org
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testNullServlet(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testCaseSensitivity(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testGenericServletRegistration(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
-http	org.osgi.test.cases.http.junit.HttpTestBundle1	testRegisterResources(org.osgi.test.cases.http.junit.HttpTestBundle1)	ERROR	java.io.FileNotFoundException: http://localhost:8080/tc10resource/tc10.html
-http	org.osgi.test.cases.http.junit.HttpTestBundle1	testMultipleRegistrations(org.osgi.test.cases.http.junit.HttpTestBundle1)	ERROR	java.io.FileNotFoundException: http://localhost:8080/tc11resource/tc11.html
-http	org.osgi.test.cases.http.junit.HttpTestBundle1	testMultipleUnregistrations(org.osgi.test.cases.http.junit.HttpTestBundle1)	ERROR	java.io.FileNotFoundException: http://localhost:8080/tc12resource/tc12.html
+http	org.osgi.test.cases.http.junit.HttpTestBundle1	testRegisterResources(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
+http	org.osgi.test.cases.http.junit.HttpTestBundle1	testMultipleRegistrations(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
+http	org.osgi.test.cases.http.junit.HttpTestBundle1	testMultipleUnregistrations(org.osgi.test.cases.http.junit.HttpTestBundle1)	FAIL	junit.framework.AssertionFailedError: Resource unregistered twice
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testEndingSlash(org.osgi.test.cases.http.junit.HttpTestBundle1)	FAIL	junit.framework.AssertionFailedError: Resource registered
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testRootAlias(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testServletRegDefaultContext(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
@@ -23,7 +23,7 @@ http	org.osgi.test.cases.http.junit.HttpTestBundle1	testLargeURL(org.osgi.test.c
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testOddURL(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testMultipleNamesURL(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testMultipleNamesURL2(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
-http	org.osgi.test.cases.http.junit.HttpTestBundle1	testMIMEtypes(org.osgi.test.cases.http.junit.HttpTestBundle1)	FAIL	junit.framework.ComparisonFailure: expected:<[image/jpeg]> but was:<[text/html]>
+http	org.osgi.test.cases.http.junit.HttpTestBundle1	testMIMEtypes(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testResourceName(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testAuthentication(org.osgi.test.cases.http.junit.HttpTestBundle1)	FAIL	junit.framework.ComparisonFailure: expected:<...1><p>Remote User is [unknown user, Authentication Type is Basic]</p></body></html>> but was:<...1><p>Remote User is [null, Authentication Type is null]</p></body></html>>
 http	org.osgi.test.cases.http.junit.HttpTestBundle1	testServletContextSharing(org.osgi.test.cases.http.junit.HttpTestBundle1)	PASS	
