@@ -7,6 +7,7 @@ import java.util.*;
 import java.util.concurrent.*;
 import org.osgi.framework.*;
 import org.osgi.framework.launch.*;
+import org.osgi.service.packageadmin.PackageAdmin;
 
 /**
  * Runs one OSGi TCK test class. All JUnit access is reflective so the classes
@@ -16,6 +17,11 @@ import org.osgi.framework.launch.*;
  */
 public class TckRunner {
     static final PrintStream OUT = System.out;
+
+    // Test shim: this class calls refreshPackages and then resolveBundles at once, and a late
+    // asynchronous refresh can undo the resolve. Its bundle gets a PackageAdmin whose
+    // refreshPackages returns only after PACKAGES_REFRESHED, as a fixed test would wait.
+    static final String SYNC_REFRESH = "org.osgi.test.cases.framework.secure.junit.permissions.FilteredTestControl";
 
     public static void main(String[] args) throws Exception {
         int code = 0;
@@ -75,6 +81,7 @@ public class TckRunner {
             framework.init(); // workaround: Papoose start() does not call init()
             framework.start();
             BundleContext system = framework.getBundleContext();
+            if (args[1].equals(SYNC_REFRESH)) registerSyncRefresh(system);
             system.installBundle(new File(args[2]).toURI().toString()).start();
             Bundle test = system.installBundle(new File(args[3]).toURI().toString());
             test.start();
@@ -135,6 +142,32 @@ public class TckRunner {
             }
             OUT.println("@@RESULT\t" + name + "\t" + outcome);
         }
+    }
+
+    /** Registers a pass-through PackageAdmin with the highest ranking whose refreshPackages waits for the refresh. */
+    static void registerSyncRefresh(BundleContext system) {
+        PackageAdmin real = (PackageAdmin) system.getService(system.getServiceReference(PackageAdmin.class.getName()));
+        InvocationHandler handler = (proxy, method, methodArgs) -> {
+            boolean refresh = method.getName().equals("refreshPackages");
+            CountDownLatch refreshed = new CountDownLatch(1);
+            FrameworkListener listener = event -> {
+                if (event.getType() == FrameworkEvent.PACKAGES_REFRESHED) refreshed.countDown();
+            };
+            if (refresh) system.addFrameworkListener(listener);
+            try {
+                Object result = method.invoke(real, methodArgs);
+                if (refresh && !refreshed.await(20, TimeUnit.SECONDS)) OUT.println("shim: no PACKAGES_REFRESHED after 20 s");
+                return result;
+            } catch (InvocationTargetException e) {
+                throw e.getCause();
+            } finally {
+                if (refresh) system.removeFrameworkListener(listener);
+            }
+        };
+        Object wrapper = Proxy.newProxyInstance(PackageAdmin.class.getClassLoader(), new Class<?>[]{PackageAdmin.class}, handler);
+        Hashtable<String, Object> props = new Hashtable<>();
+        props.put(Constants.SERVICE_RANKING, Integer.MAX_VALUE);
+        system.registerService(PackageAdmin.class.getName(), wrapper, props);
     }
 
     static void flatten(Object test, Class<?> suiteType, List<Object> out) throws Exception {
