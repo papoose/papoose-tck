@@ -141,12 +141,6 @@ framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	test
 framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	testServiceException02(org.osgi.test.cases.framework.junit.service.ServiceExceptionTests)	FAIL	junit.framework.AssertionFailedError: Failed to fire ServiceException
 framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	testServiceException03(org.osgi.test.cases.framework.junit.service.ServiceExceptionTests)	FAIL	junit.framework.AssertionFailedError: Failed to fire ServiceException
 framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	testServiceException04(org.osgi.test.cases.framework.junit.service.ServiceExceptionTests)	FAIL	junit.framework.AssertionFailedError: Failed to fire ServiceException
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener01(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener02(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener03(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceOrdering01(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testDuplicateObjectClass(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testEventSpan(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testBasicRegistration(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testBasicFactory(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testFactoryGetException(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
@@ -155,6 +149,12 @@ framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testW
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testNullService(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testManyRegistrations(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceReferenceCompare01(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener01(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener02(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener03(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceOrdering01(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testDuplicateObjectClass(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testEventSpan(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders001(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders002(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders003(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	FAIL	junit.framework.AssertionFailedError: Manifest header localization does not match expected:<org.osgi.test.cases.framework.div.tb9> but was:<bundlename>
@@ -199,12 +199,12 @@ framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	te
 framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	testFindEntries01(org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	testFragmentFindEntries01(org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	testGetEntryPaths01(org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testFilter(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testIllegal(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testScalarSubstring(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testNormalization(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testComparable(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testObject(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testFilter(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests	testInitial(org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests	testBasicImport1(org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests	testBasicImport2(org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests)	PASS	
@@ -419,8 +419,8 @@ framework.launch.secure	org.osgi.test.cases.framework.launch.secure.junit.Framew
 framework.launch.secure	org.osgi.test.cases.framework.launch.secure.junit.FrameworkLaunchTests	testTrustRepositories(org.osgi.test.cases.framework.launch.secure.junit.FrameworkLaunchTests)	FAIL	junit.framework.AssertionFailedError: Expecting 0 signers expected:<0> but was:<1>
 packageadmin	org.osgi.test.cases.packageadmin.junit.tc1.TC1	testTC1(org.osgi.test.cases.packageadmin.junit.tc1.TC1)	PASS	
 packageadmin	org.osgi.test.cases.packageadmin.junit.tc3.TC3	testTc3(org.osgi.test.cases.packageadmin.junit.tc3.TC3)	PASS	
-packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testGetExportedPackages(org.osgi.test.cases.packageadmin.junit.tc5.TestControl)	PASS	
 packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testConstants(org.osgi.test.cases.packageadmin.junit.tc5.TestControl)	PASS	
+packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testGetExportedPackages(org.osgi.test.cases.packageadmin.junit.tc5.TestControl)	PASS	
 packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testGetBundle(org.osgi.test.cases.packageadmin.junit.tc5.TestControl)	PASS	
 packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testGetBundles(org.osgi.test.cases.packageadmin.junit.tc5.TestControl)	PASS	
 packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testGetBundleType(org.osgi.test.cases.packageadmin.junit.tc5.TestControl)	PASS	
@@ -447,6 +447,8 @@ startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testActivatorC
 startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testActivatorChangeStartLevel(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
 startlevel	org.osgi.test.cases.startlevel.junit.SignatureTestCase	testSignature(org.osgi.test.cases.startlevel.junit.SignatureTestCase)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.SignatureTestCase	testSignature(org.osgi.test.cases.permissionadmin.junit.SignatureTestCase)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testBasicPermissionInfo(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testEqual(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testEncodedPermission(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testExceptionalPermissionInfo(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testPermissionInfo(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
@@ -454,19 +456,17 @@ permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testBundleZe
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testThereCanBeOnlyOne(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testImplicitPermissions(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testNoPermissions(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testBasicPermissionInfo(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testEqual(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testPermission(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	FAIL	junit.framework.AssertionFailedError: call StartLevel.setInitialBundleStartLevel(int) expected:[java.lang.SecurityException] and got nothing
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testPermission(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermission(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionMetadata(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	FAIL	junit.framework.AssertionFailedError: call StartLevel.setInitialBundleStartLevel(int) expected:[java.lang.SecurityException] and got nothing
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionResource(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	FAIL	junit.framework.AssertionFailedError: call StartLevel.setInitialBundleStartLevel(int) expected:[java.lang.SecurityException] and got nothing
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionClass(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	FAIL	junit.framework.AssertionFailedError: call StartLevel.setInitialBundleStartLevel(int) expected:[java.lang.SecurityException] and got nothing
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionLifecycle(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	FAIL	junit.framework.AssertionFailedError: call StartLevel.setInitialBundleStartLevel(int) expected:[java.lang.SecurityException] and got nothing
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionExtensionLifecycle(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	FAIL	junit.framework.AssertionFailedError: call StartLevel.setInitialBundleStartLevel(int) expected:[java.lang.SecurityException] and got nothing
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionExecute(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	FAIL	junit.framework.AssertionFailedError: call StartLevel.setInitialBundleStartLevel(int) expected:[java.lang.SecurityException] and got nothing
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionListener(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	FAIL	junit.framework.AssertionFailedError: call StartLevel.setInitialBundleStartLevel(int) expected:[java.lang.SecurityException] and got nothing
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionResolve(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	FAIL	junit.framework.AssertionFailedError: call StartLevel.setInitialBundleStartLevel(int) expected:[java.lang.SecurityException] and got nothing
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionStartlevel(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	FAIL	junit.framework.AssertionFailedError: call StartLevel.setInitialBundleStartLevel(int) expected:[java.lang.SecurityException] and got nothing
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionMetadata(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionResource(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionClass(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionLifecycle(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionExtensionLifecycle(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionExecute(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionListener(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionResolve(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionStartlevel(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
 condpermadmin	org.osgi.test.cases.condpermadmin.junit.ConditionalTestControl	-	CLASS_SETUP_FAILED	org.osgi.framework.BundleException: Unable to resolve bundle
 condpermadmin	org.osgi.test.cases.condpermadmin.AccessControlContextTests	-	CLASS_SETUP_FAILED	org.osgi.framework.BundleException: Unable to resolve bundle
 condpermadmin	org.osgi.test.cases.condpermadmin.ConditionalPermissionOrderTests	-	CLASS_SETUP_FAILED	org.osgi.framework.BundleException: Unable to resolve bundle
