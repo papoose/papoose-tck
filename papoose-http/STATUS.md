@@ -1,9 +1,9 @@
 # TCK status
 
-Last run: 2026-12-24 21:35:20 UTC
+Last run: 2026-12-25 22:19:12 UTC
 papoose-http commit: 53acdbd
-papoose-core commit: 5c1e9fb
-Results: `20261224T213520Z-papoose-http-53acdbd.tsv`
+papoose-core commit: 79e0180
+Results: `20261225T221912Z-papoose-http-53acdbd.tsv`
 
 | Suite | Passed | Failed | Errors | Timeouts | Not run | Classes not loaded |
 |---|---:|---:|---:|---:|---:|---:|
