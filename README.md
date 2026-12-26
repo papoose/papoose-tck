@@ -18,6 +18,7 @@ coverage that the TCK gives.
 | `scripts/coverage.sh` | Writes a JaCoCo report from the coverage data of TCK and test runs |
 | `scripts/coverage_summary.py` | Prints the coverage of a report, and writes a badge file |
 | `scripts/coveralls.sh` | Sends the coverage report of a tree to the Coveralls project of its repo |
+| `patches/` | Native code for macOS arm64, which `build-tck.sh` adds to its copy of the TCK |
 | `.github/workflows/tck.yml` | Runs the TCK in CI and publishes the results to `gh-pages` |
 
 All output goes to `build/`, which git ignores.
@@ -87,8 +88,8 @@ coverage goes to `build/coverage/<name>-sm.exec`, and `coverage.sh` merges it.
 
 A papoose-core event, a push and a manual start run the suites of all five repos against their
 `master` branches. An event from a compendium repo runs the suite of that repo. The cache holds
-the built TCK suites, with a key from the OSGi commit and `scripts/build-tck.sh`. A run on
-`main` replaces the folder of each tested project on the `gh-pages` branch, for example
+the built TCK suites, with a key from the OSGi commit, `scripts/build-tck.sh` and `patches/`. A
+run on `main` replaces the folder of each tested project on the `gh-pages` branch, for example
 `papoose-log/`:
 
 | File | Contents |
@@ -112,6 +113,25 @@ GitHub Pages must publish from the root of the `gh-pages` branch. The badges of 
 ![TCK](https://img.shields.io/endpoint?url=https://papoose.github.io/papoose-tck/papoose-core/tck.json)
 ![Coverage](https://img.shields.io/endpoint?url=https://papoose.github.io/papoose-tck/papoose-core/coverage.json)
 ```
+
+## macOS arm64 patch
+
+The R4.2 TCK has native libraries for macOS on x86 and PowerPC only. On an arm64 Mac, no
+`Bundle-NativeCode` clause matches, and eight tests of `DivTests` and `FrameworkLaunchTests`
+cannot pass. `build-tck.sh` changes its copy of the TCK, so the results of these tests do not come
+from the unmodified TCK:
+
+- `patches/macosx-aarch64.patch` adds a clause with `processor=aarch64` to the native code bundles
+  that must start: `div.tb2`, `div.tb16`, `div.tb18`, `div.tb20`, `div.tb22` and `launch.tb2`. It
+  changes no test code.
+- `patches/macosx_aarch64/libNative.dylib` is the TCK's own `NativeCodeI.c`, compiled for arm64.
+  To build it again, run this in `org.osgi.test.cases.framework/resources/div.tb2/macosx_x86` of
+  the OSGi source:
+
+  ```sh
+  cc -arch arm64 -dynamiclib -Os -install_name libNative.dylib \
+      -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/darwin" -o libNative.dylib NativeCodeI.c
+  ```
 
 ## Results
 

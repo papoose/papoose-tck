@@ -73,7 +73,7 @@ jobs:
             build/tck/cnf/repo/osgi.core
             build/tck/licensed/repo/com.springsource.junit
             build/tck/org.osgi.test.cases.*/generated
-          key: &tck-key tck-${{ env.OSGI_COMMIT }}-${{ hashFiles('scripts/build-tck.sh') }}
+          key: &tck-key tck-${{ env.OSGI_COMMIT }}-${{ hashFiles('scripts/build-tck.sh', 'patches/**') }}
 
       - name: Set up JDK 11 for the TCK build
         if: steps.tck.outputs.cache-hit != 'true'
