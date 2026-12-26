@@ -1,3 +1,0 @@
-log	org.osgi.test.cases.log.junit.LogTestCase	testLog(org.osgi.test.cases.log.junit.LogTestCase)	FAIL	junit.framework.AssertionFailedError: expected:<null> but was:<[2]:ACTIVE org.osgi.test.cases.log - 3.0.0.202612150600/1>
-log	org.osgi.test.cases.log.junit.LogTestCase	testMultipleListeners(org.osgi.test.cases.log.junit.LogTestCase)	FAIL	junit.framework.AssertionFailedError: expected:<null> but was:<[2]:ACTIVE org.osgi.test.cases.log - 3.0.0.202612150600/1>
-log	org.osgi.test.cases.log.junit.SignatureTestCase	testSignature(org.osgi.test.cases.log.junit.SignatureTestCase)	PASS	
