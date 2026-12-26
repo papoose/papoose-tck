@@ -4,10 +4,10 @@ event	org.osgi.test.cases.event.junit.EventAdminTests	testSendEventNotification(
 event	org.osgi.test.cases.event.junit.EventAdminTests	testPostEventNotification(org.osgi.test.cases.event.junit.EventAdminTests)	PASS	
 event	org.osgi.test.cases.event.junit.EventAdminTests	testMultiPostThreads(org.osgi.test.cases.event.junit.EventAdminTests)	PASS	
 event	org.osgi.test.cases.event.junit.EventAdminTests	testMultiSendThreads(org.osgi.test.cases.event.junit.EventAdminTests)	PASS	
+event	org.osgi.test.cases.event.junit.TopicPermissionTests	testActionImplications(org.osgi.test.cases.event.junit.TopicPermissionTests)	PASS	
 event	org.osgi.test.cases.event.junit.TopicPermissionTests	testInvalid(org.osgi.test.cases.event.junit.TopicPermissionTests)	PASS	
 event	org.osgi.test.cases.event.junit.TopicPermissionTests	testActions(org.osgi.test.cases.event.junit.TopicPermissionTests)	PASS	
 event	org.osgi.test.cases.event.junit.TopicPermissionTests	testNames(org.osgi.test.cases.event.junit.TopicPermissionTests)	PASS	
-event	org.osgi.test.cases.event.junit.TopicPermissionTests	testActionImplications(org.osgi.test.cases.event.junit.TopicPermissionTests)	PASS	
 event	org.osgi.test.cases.event.junit.SignatureTestCase	testSignature(org.osgi.test.cases.event.junit.SignatureTestCase)	PASS	
 event	org.osgi.test.cases.event.junit.EventTests	testIllegalTopics(org.osgi.test.cases.event.junit.EventTests)	PASS	
 event	org.osgi.test.cases.event.junit.EventTests	testTopics(org.osgi.test.cases.event.junit.EventTests)	PASS	
