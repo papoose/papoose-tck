@@ -2,10 +2,10 @@ framework	org.osgi.test.cases.framework.junit.frameworkutil.BundleReferenceTests
 framework	org.osgi.test.cases.framework.junit.frameworkutil.BundleReferenceTests	testGetBundle(org.osgi.test.cases.framework.junit.frameworkutil.BundleReferenceTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.BundleReferenceTests	testBootClass(org.osgi.test.cases.framework.junit.frameworkutil.BundleReferenceTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.BundleReferenceTests	testNull(org.osgi.test.cases.framework.junit.frameworkutil.BundleReferenceTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.frameworkutil.MatchDNChainTests	testMatch(org.osgi.test.cases.framework.junit.frameworkutil.MatchDNChainTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.MatchDNChainTests	testEscape(org.osgi.test.cases.framework.junit.frameworkutil.MatchDNChainTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.MatchDNChainTests	testInvalidPattern(org.osgi.test.cases.framework.junit.frameworkutil.MatchDNChainTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.MatchDNChainTests	testInvalidDNChain(org.osgi.test.cases.framework.junit.frameworkutil.MatchDNChainTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.frameworkutil.MatchDNChainTests	testMatch(org.osgi.test.cases.framework.junit.frameworkutil.MatchDNChainTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests	testAdminPermission(org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests	testServicePermission(org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests	testPackagePermission(org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests)	PASS	
@@ -108,20 +108,22 @@ framework	org.osgi.test.cases.framework.junit.hooks.service.ServiceHookTests	tes
 framework	org.osgi.test.cases.framework.junit.hooks.service.ServiceHookTests	testListenerHook01(org.osgi.test.cases.framework.junit.hooks.service.ServiceHookTests)	FAIL	junit.framework.AssertionFailedError: no service listeners found
 framework	org.osgi.test.cases.framework.junit.hooks.service.ServiceHookTests	testListenerHook02(org.osgi.test.cases.framework.junit.hooks.service.ServiceHookTests)	FAIL	junit.framework.AssertionFailedError: no service listeners found
 framework	org.osgi.test.cases.framework.junit.hooks.service.ServiceHookTests	testListenerHook03(org.osgi.test.cases.framework.junit.hooks.service.ServiceHookTests)	FAIL	junit.framework.AssertionFailedError: factory getService not called
+framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentLifecycle(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
+framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testAppendClasspath01(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testAppendClasspath02(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testExistingResourceNotReplaced(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
-framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentCannotBeHost(org.osgi.test.cases.framework.junit.fragments.TestControl)	FAIL	junit.framework.AssertionFailedError: Expecting the state of fragment bundle tb1b to be RESOLVED expected:<4> but was:<2>
+framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentCannotBeHost(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentMultipleHosts(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentAttachmentDirective01(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentAttachmentDirective02(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentAttachmentDirective03(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testAttachToResolvedHost01(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testAttachToResolvedHost02(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
-framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentUpdate(org.osgi.test.cases.framework.junit.fragments.TestControl)	FAIL	junit.framework.AssertionFailedError: Expecting fragment bundle to be in RESOLVED state. expected:<4> but was:<2>
+framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentUpdate(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testConflictingImportPackage(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
-framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testConflictingExportPackage(org.osgi.test.cases.framework.junit.fragments.TestControl)	FAIL	junit.framework.AssertionFailedError: Expecting fragment bundle to be in RESOLVED state. expected:<4> but was:<2>
+framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testConflictingExportPackage(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testConflictingRequireBundle(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
-framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentBundleDetach(org.osgi.test.cases.framework.junit.fragments.TestControl)	FAIL	junit.framework.AssertionFailedError: Expecting BundleEvent of type RESOLVED.
+framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentBundleDetach(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testBadExtensionBundle(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testBootClasspathExtensionBundle(org.osgi.test.cases.framework.junit.fragments.TestControl)	FAIL	junit.framework.AssertionFailedError: installing bootclasspath extension bundle
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFrameworkExtensionBundle(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
@@ -134,8 +136,6 @@ framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFramewor
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testBootClasspathExtensionImportPackage(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFrameworkExtensionRequireBundle(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testBootClasspathExtensionRequireBundle(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
-framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testFragmentLifecycle(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
-framework	org.osgi.test.cases.framework.junit.fragments.TestControl	testAppendClasspath01(org.osgi.test.cases.framework.junit.fragments.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.syncbundlelistener.SyncBundleListenerTests	testListenerOrdering(org.osgi.test.cases.framework.junit.syncbundlelistener.SyncBundleListenerTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	testServiceException01(org.osgi.test.cases.framework.junit.service.ServiceExceptionTests)	FAIL	junit.framework.AssertionFailedError: Failed to fire ServiceException
 framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	testServiceException02(org.osgi.test.cases.framework.junit.service.ServiceExceptionTests)	FAIL	junit.framework.AssertionFailedError: Failed to fire ServiceException
@@ -168,10 +168,10 @@ framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	test
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders011(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	FAIL	junit.framework.AssertionFailedError: Manifest header localization does not match expected:<Contains the manifest headers localized by bundle_pt_BR.properties test case.> but was:<Contains the manifest headers localized by bundle_en_US.properties test case.>
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders012(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	FAIL	junit.framework.AssertionFailedError: Manifest header localization does not match expected:<org.osgi.test.cases.framework.div.tb14> but was:<bundlename>
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders013(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	FAIL	junit.framework.AssertionFailedError: Manifest header localization does not match expected:<org.osgi.test.cases.framework.div.tb23> but was:<bundlename>
-framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testActionImplications(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testInvalid(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testActions(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testNames(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testActionImplications(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy01(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy02(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	FAIL	junit.framework.AssertionFailedError: number of results expected:<1> but was:<0>
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy03(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	FAIL	junit.framework.AssertionFailedError: number of results expected:<1> but was:<0>
@@ -234,7 +234,7 @@ framework	org.osgi.test.cases.framework.junit.div.DivTests	testFrameworkEventCon
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testBundleGetEntry(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testBundleGetEntryPaths(org.osgi.test.cases.framework.junit.div.DivTests)	FAIL	junit.framework.AssertionFailedError: Testing the method invocation with nonexistent entries
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testBundleGetResource(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.div.DivTests	testBundleGetResources(org.osgi.test.cases.framework.junit.div.DivTests)	FAIL	junit.framework.AssertionFailedError: Testing the method invocation with a nonexistent resource
+framework	org.osgi.test.cases.framework.junit.div.DivTests	testBundleGetResources(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testBundleGetSymbolicName1(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testBundleGetSymbolicName2(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testBundleGetBundleContext1(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
@@ -250,14 +250,6 @@ framework	org.osgi.test.cases.framework.junit.div.DivTests	testVersionGetQualifi
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testVersionCompareTo(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testVersionInstanceOf(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testVersionConstantsValues(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m1(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m2(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m3(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m4(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m5(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m6(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m9(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m10(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_s1(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_s2(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_s3(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
@@ -266,6 +258,14 @@ framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_
 framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_s6(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_s7(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_s9(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m1(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m2(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m3(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m4(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m5(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m6(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m9(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_m10(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testBasicCreate(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testInitStop(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testStartStop(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
@@ -433,7 +433,7 @@ packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testGetRequi
 packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testGetSymbolicName(org.osgi.test.cases.packageadmin.junit.tc5.TestControl)	PASS	
 packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testGetVersion(org.osgi.test.cases.packageadmin.junit.tc5.TestControl)	PASS	
 packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testIsRemovalPending(org.osgi.test.cases.packageadmin.junit.tc5.TestControl)	FAIL	junit.framework.AssertionFailedError: Checking if the bundle removal is pending
-packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testResolveBundles(org.osgi.test.cases.packageadmin.junit.tc5.TestControl)	FAIL	junit.framework.AssertionFailedError: Checking the resolved bundle
+packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testResolveBundles(org.osgi.test.cases.packageadmin.junit.tc5.TestControl)	PASS	
 packageadmin	org.osgi.test.cases.packageadmin.junit.SignatureTestCase	testSignature(org.osgi.test.cases.packageadmin.junit.SignatureTestCase)	PASS	
 packageadmin	org.osgi.test.cases.packageadmin.junit.tc2.TC2	testTc2(org.osgi.test.cases.packageadmin.junit.tc2.TC2)	PASS	
 startlevel	org.osgi.test.cases.startlevel.junit.SignatureTestCase	testSignature(org.osgi.test.cases.startlevel.junit.SignatureTestCase)	PASS	
@@ -446,7 +446,6 @@ startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testSystemBund
 startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testExceptionInActivator(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
 startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testActivatorChangeBundleStartLevel(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
 startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testActivatorChangeStartLevel(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testNoPermissions(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testBasicPermissionInfo(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testEqual(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testEncodedPermission(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
@@ -455,9 +454,10 @@ permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testPermissi
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testBundleZero(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testThereCanBeOnlyOne(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testImplicitPermissions(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testNoPermissions(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.SignatureTestCase	testSignature(org.osgi.test.cases.permissionadmin.junit.SignatureTestCase)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testPermission(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermission(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermission(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	ERROR	java.lang.IllegalMonitorStateException
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionMetadata(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionResource(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionClass(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
