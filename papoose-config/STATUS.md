@@ -1,9 +1,9 @@
 # TCK status
 
-Last run: 2026-12-27 20:59:33 UTC
+Last run: 2026-12-27 23:55:18 UTC
 papoose-config commit: b99c86a
-papoose-core commit: a3109e0
-Results: `20261227T205933Z-papoose-config-b99c86a.tsv`
+papoose-core commit: 10bfadd
+Results: `20261227T235518Z-papoose-config-b99c86a.tsv`
 
 | Suite | Passed | Failed | Errors | Timeouts | Not run | Classes not loaded |
 |---|---:|---:|---:|---:|---:|---:|
