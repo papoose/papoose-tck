@@ -1,8 +1,8 @@
 # TCK status
 
-Last run: 2026-12-27 20:19:31 UTC
-papoose-core commit: 42ffc72
-Results: `20261227T201931Z-papoose-core-42ffc72.tsv`
+Last run: 2026-12-27 20:39:33 UTC
+papoose-core commit: ec909a2
+Results: `20261227T203933Z-papoose-core-ec909a2.tsv`
 
 | Suite | Passed | Failed | Errors | Timeouts | Not run | Classes not loaded |
 |---|---:|---:|---:|---:|---:|---:|
@@ -12,9 +12,9 @@ Results: `20261227T201931Z-papoose-core-42ffc72.tsv`
 | framework.launch.secure | 1 | 1 | 0 | 0 | 0 | 0 |
 | packageadmin | 17 | 2 | 0 | 0 | 0 | 0 |
 | startlevel | 10 | 0 | 0 | 0 | 0 | 0 |
-| permissionadmin | 20 | 0 | 1 | 0 | 0 | 0 |
+| permissionadmin | 21 | 0 | 0 | 0 | 0 | 0 |
 | condpermadmin | 0 | 0 | 0 | 0 | 0 | 4 |
 | url | 2 | 0 | 6 | 0 | 0 | 0 |
-| **Total** | **428** | **33** | **16** | **0** | **0** | **4** |
+| **Total** | **429** | **33** | **15** | **0** | **0** | **4** |
 
-428 of 477 tests that ran passed.
+429 of 477 tests that ran passed.
