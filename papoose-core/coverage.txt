@@ -1,2 +1,2 @@
-Lines     78.6%  (8574 of 10902)
-Branches  72.1%  (3763 of 5216)
+Lines     78.7%  (8585 of 10905)
+Branches  72.1%  (3761 of 5216)

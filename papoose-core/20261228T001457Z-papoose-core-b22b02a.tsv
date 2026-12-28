@@ -9,13 +9,13 @@ framework	org.osgi.test.cases.framework.junit.frameworkutil.MatchDNChainTests	te
 framework	org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests	testAdminPermission(org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests	testServicePermission(org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests	testPackagePermission(org.osgi.test.cases.framework.junit.permissions.PermissionRecursionTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests	testInvalid(org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests	testActions(org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests	testNames(org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests	testActionImplications(org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests	testFiltersName(org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests	testFiltersBundle(org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests	testPermissionCollection(org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests	testInvalid(org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests	testActions(org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests	testNames(org.osgi.test.cases.framework.junit.permissions.PackagePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.signature.SignatureTestCase	testSignature(org.osgi.test.cases.framework.junit.signature.SignatureTestCase)	PASS	
 framework	org.osgi.test.cases.framework.junit.filter.BundleContextFilterTests	testFilter(org.osgi.test.cases.framework.junit.filter.BundleContextFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.filter.BundleContextFilterTests	testIllegal(org.osgi.test.cases.framework.junit.filter.BundleContextFilterTests)	PASS	
@@ -141,6 +141,8 @@ framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	test
 framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	testServiceException02(org.osgi.test.cases.framework.junit.service.ServiceExceptionTests)	FAIL	junit.framework.AssertionFailedError: Failed to fire ServiceException
 framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	testServiceException03(org.osgi.test.cases.framework.junit.service.ServiceExceptionTests)	FAIL	junit.framework.AssertionFailedError: Failed to fire ServiceException
 framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	testServiceException04(org.osgi.test.cases.framework.junit.service.ServiceExceptionTests)	FAIL	junit.framework.AssertionFailedError: Failed to fire ServiceException
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testManyRegistrations(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceReferenceCompare01(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener01(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener02(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener03(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
@@ -153,8 +155,6 @@ framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testF
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testFactoryUngetException(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testWrongClass(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testNullService(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testManyRegistrations(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceReferenceCompare01(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders001(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders002(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders003(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	FAIL	junit.framework.AssertionFailedError: Manifest header localization does not match expected:<org.osgi.test.cases.framework.div.tb9> but was:<bundlename>
@@ -280,8 +280,8 @@ framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testBootDelegation(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testParentClassLoader(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testExecPermission(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	ERROR	org.osgi.framework.BundleException: Unable to start bundle activator class for org.osgi.test.cases.framework.launch.tb2.Activator <- java.lang.reflect.InaccessibleObjectException: Unable to make protected java.lang.String java.lang.ClassLoader.findLibrary(java.lang.String) accessible: module java.ba
-framework.secure	org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests	testRequiredBundle003(org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests)	FAIL	junit.framework.AssertionFailedError: Expecting BundleException
 framework.secure	org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests	testPermissionChecking001(org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests)	PASS	
+framework.secure	org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests	testRequiredBundle003(org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests)	FAIL	junit.framework.AssertionFailedError: Expecting BundleException
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testFrameworkExtensionInvokerPermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	PASS	
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testBundlePermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	PASS	
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testResourceAccessPermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	ERROR	java.lang.Exception: Expecting MalformedURLException
@@ -437,6 +437,7 @@ packageadmin	org.osgi.test.cases.packageadmin.junit.tc5.TestControl	testResolveB
 packageadmin	org.osgi.test.cases.packageadmin.junit.SignatureTestCase	testSignature(org.osgi.test.cases.packageadmin.junit.SignatureTestCase)	PASS	
 packageadmin	org.osgi.test.cases.packageadmin.junit.tc2.TC2	testTc2(org.osgi.test.cases.packageadmin.junit.tc2.TC2)	PASS	
 startlevel	org.osgi.test.cases.startlevel.junit.SignatureTestCase	testSignature(org.osgi.test.cases.startlevel.junit.SignatureTestCase)	PASS	
+startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testInitialBundleStartLevel(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
 startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testStartOrder(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
 startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testSetStartLevel(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
 startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testSetBundleStartLevel(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
@@ -445,7 +446,6 @@ startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testSystemBund
 startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testExceptionInActivator(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
 startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testActivatorChangeBundleStartLevel(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
 startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testActivatorChangeStartLevel(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
-startlevel	org.osgi.test.cases.startlevel.junit.StartLevelControl	testInitialBundleStartLevel(org.osgi.test.cases.startlevel.junit.StartLevelControl)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testBasicPermissionInfo(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testEqual(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.MainTests	testEncodedPermission(org.osgi.test.cases.permissionadmin.junit.MainTests)	PASS	
@@ -465,7 +465,7 @@ permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTes
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionExtensionLifecycle(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionExecute(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionListener(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
-permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionResolve(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	ERROR	java.lang.IllegalMonitorStateException
+permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionResolve(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
 permissionadmin	org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl	testAdminPermissionStartlevel(org.osgi.test.cases.permissionadmin.junit.PermissionSignatureTestControl)	PASS	
 condpermadmin	org.osgi.test.cases.condpermadmin.junit.ConditionalTestControl	-	CLASS_SETUP_FAILED	org.osgi.framework.BundleException: Unable to resolve bundle <- org.osgi.framework.BundleException: No consistent solution set found for [2]:INSTALLED org.osgi.test.cases.condpermadmin - 4.2.0.202612261227/1
 condpermadmin	org.osgi.test.cases.condpermadmin.AccessControlContextTests	-	CLASS_SETUP_FAILED	org.osgi.framework.BundleException: Unable to resolve bundle <- org.osgi.framework.BundleException: No consistent solution set found for [2]:INSTALLED org.osgi.test.cases.condpermadmin - 4.2.0.202612261227/1
