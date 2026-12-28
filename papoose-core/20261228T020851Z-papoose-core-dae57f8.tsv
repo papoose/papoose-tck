@@ -168,10 +168,10 @@ framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	test
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders011(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	FAIL	junit.framework.AssertionFailedError: Manifest header localization does not match expected:<Contains the manifest headers localized by bundle_pt_BR.properties test case.> but was:<Contains the manifest headers localized by bundle_en_US.properties test case.>
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders012(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	FAIL	junit.framework.AssertionFailedError: Manifest header localization does not match expected:<org.osgi.test.cases.framework.div.tb14> but was:<bundlename>
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders013(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	FAIL	junit.framework.AssertionFailedError: Manifest header localization does not match expected:<org.osgi.test.cases.framework.div.tb23> but was:<bundlename>
-framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testInvalid(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testActions(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testNames(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testActionImplications(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testInvalid(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testActions(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy01(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy02(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	FAIL	junit.framework.AssertionFailedError: number of results expected:<1> but was:<0>
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy03(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	FAIL	junit.framework.AssertionFailedError: number of results expected:<1> but was:<0>
@@ -199,9 +199,9 @@ framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	te
 framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	testFindEntries01(org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	testFragmentFindEntries01(org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	testGetEntryPaths01(org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testFilter(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testIllegal(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testScalarSubstring(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testFilter(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testNormalization(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testComparable(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testObject(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
@@ -283,13 +283,13 @@ framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests
 framework.secure	org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests	testPermissionChecking001(org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests)	PASS	
 framework.secure	org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests	testRequiredBundle003(org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests)	FAIL	junit.framework.AssertionFailedError: Expecting BundleException
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testFrameworkExtensionInvokerPermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	PASS	
+framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testBootClasspathExtensionInvokerPermissionOk(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	FAIL	junit.framework.AssertionFailedError: should be able to install an extension bundle with permission
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testBundlePermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	PASS	
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testResourceAccessPermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	ERROR	java.lang.Exception: Expecting MalformedURLException
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testFrameworkExtensionPermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	FAIL	junit.framework.AssertionFailedError: extension bundle does not havepermission to be installed expected:[org.osgi.framework.BundleException] and got nothing
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testFrameworkExtensionInvokerPermissionOk(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	PASS	
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testBootClasspathExtensionPermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	PASS	
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testBootClasspathExtensionInvokerPermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	PASS	
-framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testBootClasspathExtensionInvokerPermissionOk(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	FAIL	junit.framework.AssertionFailedError: should be able to install an extension bundle with permission
 framework.secure	org.osgi.test.cases.framework.secure.junit.syncbundlelistener.SyncBundleListenerTests	testPermission(org.osgi.test.cases.framework.secure.junit.syncbundlelistener.SyncBundleListenerTests)	PASS	
 framework.secure	org.osgi.test.cases.framework.secure.junit.syncbundlelistener.SyncBundleListenerTests	testNoPermission(org.osgi.test.cases.framework.secure.junit.syncbundlelistener.SyncBundleListenerTests)	PASS	
 framework.secure	org.osgi.test.cases.framework.secure.junit.permissions.AdminPermissionBundleTests	testRecursion(org.osgi.test.cases.framework.secure.junit.permissions.AdminPermissionBundleTests)	PASS	
@@ -472,10 +472,10 @@ condpermadmin	org.osgi.test.cases.condpermadmin.AccessControlContextTests	-	CLAS
 condpermadmin	org.osgi.test.cases.condpermadmin.ConditionalPermissionOrderTests	-	CLASS_SETUP_FAILED	org.osgi.framework.BundleException: Unable to resolve bundle <- org.osgi.framework.BundleException: No consistent solution set found for [2]:INSTALLED org.osgi.test.cases.condpermadmin - 4.2.0.202612261227/1
 condpermadmin	org.osgi.test.cases.condpermadmin.junit.SignatureTestCase	-	CLASS_SETUP_FAILED	org.osgi.framework.BundleException: Unable to resolve bundle <- org.osgi.framework.BundleException: No consistent solution set found for [2]:INSTALLED org.osgi.test.cases.condpermadmin - 4.2.0.202612261227/1
 url	org.osgi.test.cases.url.junit.SignatureTestCase	testSignature(org.osgi.test.cases.url.junit.SignatureTestCase)	PASS	
-url	org.osgi.test.cases.url.junit.UrlHandlerControl	testContentHandlerWhenHandlerIsUnregisterd(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
-url	org.osgi.test.cases.url.junit.UrlHandlerControl	testUrlHandlerWhenHandlerIsUnregistered(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
 url	org.osgi.test.cases.url.junit.UrlHandlerControl	testAccessingUrlWhenNoHandlerRegistered(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
 url	org.osgi.test.cases.url.junit.UrlHandlerControl	testAccessingUrlWhenHandlerRegistered(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
 url	org.osgi.test.cases.url.junit.UrlHandlerControl	testContentHandlerWhenHandlerRegistered(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
 url	org.osgi.test.cases.url.junit.UrlHandlerControl	testUrlHandlerAfterChangingRank(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
 url	org.osgi.test.cases.url.junit.UrlHandlerControl	testContentHandlerAfterChangingRank(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
+url	org.osgi.test.cases.url.junit.UrlHandlerControl	testContentHandlerWhenHandlerIsUnregisterd(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
+url	org.osgi.test.cases.url.junit.UrlHandlerControl	testUrlHandlerWhenHandlerIsUnregistered(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
