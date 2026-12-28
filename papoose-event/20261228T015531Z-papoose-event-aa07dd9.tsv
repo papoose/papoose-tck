@@ -9,6 +9,6 @@ event	org.osgi.test.cases.event.junit.TopicPermissionTests	testActions(org.osgi.
 event	org.osgi.test.cases.event.junit.TopicPermissionTests	testNames(org.osgi.test.cases.event.junit.TopicPermissionTests)	PASS	
 event	org.osgi.test.cases.event.junit.TopicPermissionTests	testActionImplications(org.osgi.test.cases.event.junit.TopicPermissionTests)	PASS	
 event	org.osgi.test.cases.event.junit.SignatureTestCase	testSignature(org.osgi.test.cases.event.junit.SignatureTestCase)	PASS	
+event	org.osgi.test.cases.event.junit.EventTests	testIllegalTopics(org.osgi.test.cases.event.junit.EventTests)	PASS	
 event	org.osgi.test.cases.event.junit.EventTests	testTopics(org.osgi.test.cases.event.junit.EventTests)	PASS	
 event	org.osgi.test.cases.event.junit.EventTests	testProperties(org.osgi.test.cases.event.junit.EventTests)	PASS	
-event	org.osgi.test.cases.event.junit.EventTests	testIllegalTopics(org.osgi.test.cases.event.junit.EventTests)	PASS	
