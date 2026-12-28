@@ -141,6 +141,12 @@ framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	test
 framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	testServiceException02(org.osgi.test.cases.framework.junit.service.ServiceExceptionTests)	FAIL	junit.framework.AssertionFailedError: Failed to fire ServiceException
 framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	testServiceException03(org.osgi.test.cases.framework.junit.service.ServiceExceptionTests)	FAIL	junit.framework.AssertionFailedError: Failed to fire ServiceException
 framework	org.osgi.test.cases.framework.junit.service.ServiceExceptionTests	testServiceException04(org.osgi.test.cases.framework.junit.service.ServiceExceptionTests)	FAIL	junit.framework.AssertionFailedError: Failed to fire ServiceException
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testFactoryGetException(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testFactoryUngetException(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testWrongClass(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testNullService(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testManyRegistrations(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceReferenceCompare01(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener01(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener02(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceListener03(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
@@ -149,12 +155,6 @@ framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testD
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testEventSpan(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testBasicRegistration(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testBasicFactory(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testFactoryGetException(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testFactoryUngetException(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testWrongClass(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testNullService(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testManyRegistrations(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.service.ServiceRegistryTests	testServiceReferenceCompare01(org.osgi.test.cases.framework.junit.service.ServiceRegistryTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders001(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders002(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests	testGetHeaders003(org.osgi.test.cases.framework.junit.div.ManifestLocalizationTests)	FAIL	junit.framework.AssertionFailedError: Manifest header localization does not match expected:<org.osgi.test.cases.framework.div.tb9> but was:<bundlename>
@@ -172,9 +172,6 @@ framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	
 framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testActions(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testNames(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests	testActionImplications(org.osgi.test.cases.framework.junit.permissions.BundlePermissionTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy01(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
-framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy02(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	FAIL	junit.framework.AssertionFailedError: number of results expected:<1> but was:<0>
-framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy03(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	FAIL	junit.framework.AssertionFailedError: number of results expected:<1> but was:<0>
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy04(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy05(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testStartTransient01(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
@@ -183,6 +180,9 @@ framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testA
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicyChain02(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testClassCircularity(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testGetBundleContext(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
+framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy01(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
+framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy02(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
+framework	org.osgi.test.cases.framework.junit.activationpolicy.TestControl	testActivationPolicy03(org.osgi.test.cases.framework.junit.activationpolicy.TestControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.lifecycle.TestBundleControl	testNormalInstallStartStopUninstall(org.osgi.test.cases.framework.junit.lifecycle.TestBundleControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.lifecycle.TestBundleControl	testStartStopWithException(org.osgi.test.cases.framework.junit.lifecycle.TestBundleControl)	PASS	
 framework	org.osgi.test.cases.framework.junit.lifecycle.TestBundleControl	testUnavailableURL(org.osgi.test.cases.framework.junit.lifecycle.TestBundleControl)	PASS	
@@ -199,17 +199,17 @@ framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	te
 framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	testFindEntries01(org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	testFragmentFindEntries01(org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests	testGetEntryPaths01(org.osgi.test.cases.framework.junit.resources.GetEntryResourceTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testFilter(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testIllegal(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testScalarSubstring(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testNormalization(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testComparable(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testObject(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests	testFilter(org.osgi.test.cases.framework.junit.frameworkutil.FrameworkUtilFilterTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests	testPrecedence(org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests)	PASS	
-framework	org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests	testUninstall(org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests	testInitial(org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests	testBasicImport1(org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests	testBasicImport2(org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests	testPrecedence(org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests)	PASS	
+framework	org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests	testUninstall(org.osgi.test.cases.framework.junit.dynpkgimport.DynPkgImportTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testVersionEquals(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testVersionHashCode(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.div.DivTests	testManifestHeaders(org.osgi.test.cases.framework.junit.div.DivTests)	PASS	
@@ -266,13 +266,6 @@ framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_
 framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_s6(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_s7(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
 framework	org.osgi.test.cases.framework.junit.filter.FilterTests	test_framework_filter_s9(org.osgi.test.cases.framework.junit.filter.FilterTests)	PASS	
-framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testStorageArea(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
-framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testSystemPackagesExtra(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
-framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testLibraryExtensions(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	ERROR	org.osgi.framework.BundleException: Unable to start bundle activator class for org.osgi.test.cases.framework.launch.tb2.Activator <- java.lang.reflect.InaccessibleObjectException: Unable to make protected java.lang.String java.lang.ClassLoader.findLibrary(java.lang.String) accessible: module java.ba
-framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testWaitForStop(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
-framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testBootDelegation(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
-framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testParentClassLoader(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
-framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testExecPermission(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	ERROR	org.osgi.framework.BundleException: Unable to start bundle activator class for org.osgi.test.cases.framework.launch.tb2.Activator <- java.lang.reflect.InaccessibleObjectException: Unable to make protected java.lang.String java.lang.ClassLoader.findLibrary(java.lang.String) accessible: module java.ba
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testBasicCreate(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testInitStop(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testStartStop(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
@@ -280,8 +273,15 @@ framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testUpdate(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testStartLevel(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
 framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testSystemServices(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
-framework.secure	org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests	testPermissionChecking001(org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests)	PASS	
+framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testStorageArea(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
+framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testSystemPackagesExtra(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
+framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testLibraryExtensions(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	ERROR	org.osgi.framework.BundleException: Unable to start bundle activator class for org.osgi.test.cases.framework.launch.tb2.Activator <- java.lang.reflect.InaccessibleObjectException: Unable to make protected java.lang.String java.lang.ClassLoader.findLibrary(java.lang.String) accessible: module java.ba
+framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testWaitForStop(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
+framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testBootDelegation(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
+framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testParentClassLoader(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	PASS	
+framework.launch	org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests	testExecPermission(org.osgi.test.cases.framework.launch.junit.FrameworkLaunchTests)	ERROR	org.osgi.framework.BundleException: Unable to start bundle activator class for org.osgi.test.cases.framework.launch.tb2.Activator <- java.lang.reflect.InaccessibleObjectException: Unable to make protected java.lang.String java.lang.ClassLoader.findLibrary(java.lang.String) accessible: module java.ba
 framework.secure	org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests	testRequiredBundle003(org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests)	FAIL	junit.framework.AssertionFailedError: Expecting BundleException
+framework.secure	org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests	testPermissionChecking001(org.osgi.test.cases.framework.secure.junit.classloading.ClassLoadingTests)	PASS	
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testFrameworkExtensionInvokerPermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	PASS	
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testBundlePermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	PASS	
 framework.secure	org.osgi.test.cases.framework.secure.junit.fragments.TestControl	testResourceAccessPermission(org.osgi.test.cases.framework.secure.junit.fragments.TestControl)	ERROR	java.lang.Exception: Expecting MalformedURLException
