@@ -1,8 +1,8 @@
 # TCK status
 
-Last run: 2026-12-28 19:59:58 UTC
-papoose-core commit: d8fdeac
-Results: `20261228T195958Z-papoose-core-d8fdeac.tsv`
+Last run: 2026-12-28 20:18:08 UTC
+papoose-core commit: 792176f
+Results: `20261228T201808Z-papoose-core-792176f.tsv`
 
 | Suite | Passed | Failed | Errors | Timeouts | Not run | Classes not loaded |
 |---|---:|---:|---:|---:|---:|---:|
@@ -12,9 +12,9 @@ Results: `20261228T195958Z-papoose-core-d8fdeac.tsv`
 | framework.launch.secure | 1 | 1 | 0 | 0 | 0 | 0 |
 | packageadmin | 17 | 2 | 0 | 0 | 0 | 0 |
 | startlevel | 10 | 0 | 0 | 0 | 0 | 0 |
-| permissionadmin | 21 | 0 | 0 | 0 | 0 | 0 |
+| permissionadmin | 20 | 0 | 1 | 0 | 0 | 0 |
 | condpermadmin | 0 | 0 | 0 | 0 | 0 | 4 |
 | url | 8 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | **439** | **29** | **9** | **0** | **0** | **4** |
+| **Total** | **438** | **29** | **10** | **0** | **0** | **4** |
 
-439 of 477 tests that ran passed.
+438 of 477 tests that ran passed.
