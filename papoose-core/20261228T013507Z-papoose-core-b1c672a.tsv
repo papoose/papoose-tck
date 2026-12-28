@@ -472,10 +472,10 @@ condpermadmin	org.osgi.test.cases.condpermadmin.AccessControlContextTests	-	CLAS
 condpermadmin	org.osgi.test.cases.condpermadmin.ConditionalPermissionOrderTests	-	CLASS_SETUP_FAILED	org.osgi.framework.BundleException: Unable to resolve bundle <- org.osgi.framework.BundleException: No consistent solution set found for [2]:INSTALLED org.osgi.test.cases.condpermadmin - 4.2.0.202612261227/1
 condpermadmin	org.osgi.test.cases.condpermadmin.junit.SignatureTestCase	-	CLASS_SETUP_FAILED	org.osgi.framework.BundleException: Unable to resolve bundle <- org.osgi.framework.BundleException: No consistent solution set found for [2]:INSTALLED org.osgi.test.cases.condpermadmin - 4.2.0.202612261227/1
 url	org.osgi.test.cases.url.junit.SignatureTestCase	testSignature(org.osgi.test.cases.url.junit.SignatureTestCase)	PASS	
-url	org.osgi.test.cases.url.junit.UrlHandlerControl	testContentHandlerWhenHandlerRegistered(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
-url	org.osgi.test.cases.url.junit.UrlHandlerControl	testUrlHandlerAfterChangingRank(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
-url	org.osgi.test.cases.url.junit.UrlHandlerControl	testContentHandlerAfterChangingRank(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
 url	org.osgi.test.cases.url.junit.UrlHandlerControl	testContentHandlerWhenHandlerIsUnregisterd(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
 url	org.osgi.test.cases.url.junit.UrlHandlerControl	testUrlHandlerWhenHandlerIsUnregistered(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
 url	org.osgi.test.cases.url.junit.UrlHandlerControl	testAccessingUrlWhenNoHandlerRegistered(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
 url	org.osgi.test.cases.url.junit.UrlHandlerControl	testAccessingUrlWhenHandlerRegistered(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
+url	org.osgi.test.cases.url.junit.UrlHandlerControl	testContentHandlerWhenHandlerRegistered(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
+url	org.osgi.test.cases.url.junit.UrlHandlerControl	testUrlHandlerAfterChangingRank(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
+url	org.osgi.test.cases.url.junit.UrlHandlerControl	testContentHandlerAfterChangingRank(org.osgi.test.cases.url.junit.UrlHandlerControl)	PASS	
