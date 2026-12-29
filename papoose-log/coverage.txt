@@ -1,2 +1,2 @@
-Lines     60.5%  (190 of 314)
-Branches  36.4%  (40 of 110)
+Lines     56.9%  (195 of 343)
+Branches  33.6%  (41 of 122)
