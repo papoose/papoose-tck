@@ -1,8 +1,8 @@
 # TCK status
 
-Last run: 2026-12-29 23:45:25 UTC
-papoose-core commit: 5e4ebab
-Results: `20261229T234525Z-papoose-core-5e4ebab.tsv`
+Last run: 2026-12-29 23:48:14 UTC
+papoose-core commit: ef2593a
+Results: `20261229T234814Z-papoose-core-ef2593a.tsv`
 
 | Suite | Passed | Failed | Errors | Timeouts | Not run | Classes not loaded |
 |---|---:|---:|---:|---:|---:|---:|
@@ -12,9 +12,9 @@ Results: `20261229T234525Z-papoose-core-5e4ebab.tsv`
 | framework.launch.secure | 1 | 1 | 0 | 0 | 0 | 0 |
 | packageadmin | 17 | 2 | 0 | 0 | 0 | 0 |
 | startlevel | 10 | 0 | 0 | 0 | 0 | 0 |
-| permissionadmin | 20 | 0 | 1 | 0 | 0 | 0 |
+| permissionadmin | 21 | 0 | 0 | 0 | 0 | 0 |
 | condpermadmin | 0 | 0 | 0 | 0 | 0 | 4 |
 | url | 8 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | **444** | **23** | **10** | **0** | **0** | **4** |
+| **Total** | **445** | **23** | **9** | **0** | **0** | **4** |
 
-444 of 477 tests that ran passed.
+445 of 477 tests that ran passed.
