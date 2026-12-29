@@ -1,9 +1,9 @@
 # TCK status
 
-Last run: 2026-12-29 20:41:21 UTC
+Last run: 2026-12-29 21:16:59 UTC
 papoose-event commit: a105601
-papoose-core commit: f3b332e
-Results: `20261229T204121Z-papoose-event-a105601.tsv`
+papoose-core commit: 0172214
+Results: `20261229T211659Z-papoose-event-a105601.tsv`
 
 | Suite | Passed | Failed | Errors | Timeouts | Not run | Classes not loaded |
 |---|---:|---:|---:|---:|---:|---:|
