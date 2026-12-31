@@ -1,4 +1,5 @@
 cm	org.osgi.test.cases.cm.junit.SignatureTestCase	testSignature(org.osgi.test.cases.cm.junit.SignatureTestCase)	PASS	
+cm	org.osgi.test.cases.cm.junit.CMControl	testListConfigurations(org.osgi.test.cases.cm.junit.CMControl)	FAIL	junit.framework.AssertionFailedError: Can't get service reference for org.osgi.service.cm.ConfigurationAdminnull
 cm	org.osgi.test.cases.cm.junit.CMControl	testDeletedConfiguration(org.osgi.test.cases.cm.junit.CMControl)	FAIL	junit.framework.AssertionFailedError: Can't get service reference for org.osgi.service.cm.ConfigurationAdminnull
 cm	org.osgi.test.cases.cm.junit.CMControl	testGetConfiguration(org.osgi.test.cases.cm.junit.CMControl)	FAIL	junit.framework.AssertionFailedError: Can't get service reference for org.osgi.service.cm.ConfigurationAdminnull
 cm	org.osgi.test.cases.cm.junit.CMControl	testGetConfigurationWithLocation(org.osgi.test.cases.cm.junit.CMControl)	FAIL	junit.framework.AssertionFailedError: Can't get service reference for org.osgi.service.cm.ConfigurationAdminnull
@@ -6,7 +7,6 @@ cm	org.osgi.test.cases.cm.junit.CMControl	testConfigurationWithNullLocation(org.
 cm	org.osgi.test.cases.cm.junit.CMControl	testDynamicBinding(org.osgi.test.cases.cm.junit.CMControl)	FAIL	junit.framework.AssertionFailedError: Can't get service reference for org.osgi.service.cm.ConfigurationAdminnull
 cm	org.osgi.test.cases.cm.junit.CMControl	testUpdate(org.osgi.test.cases.cm.junit.CMControl)	FAIL	junit.framework.AssertionFailedError: Can't get service reference for org.osgi.service.cm.ConfigurationAdminnull
 cm	org.osgi.test.cases.cm.junit.CMControl	testEquals(org.osgi.test.cases.cm.junit.CMControl)	FAIL	junit.framework.AssertionFailedError: Can't get service reference for org.osgi.service.cm.ConfigurationAdminnull
-cm	org.osgi.test.cases.cm.junit.CMControl	testListConfigurations(org.osgi.test.cases.cm.junit.CMControl)	FAIL	junit.framework.AssertionFailedError: Can't get service reference for org.osgi.service.cm.ConfigurationAdminnull
 cm	org.osgi.test.cases.cm.junit.CMControl	testManagedServiceRegistration(org.osgi.test.cases.cm.junit.CMControl)	FAIL	junit.framework.AssertionFailedError: Can't get service reference for org.osgi.service.cm.ConfigurationAdminnull
 cm	org.osgi.test.cases.cm.junit.CMControl	testManagedServiceRegistration2(org.osgi.test.cases.cm.junit.CMControl)	FAIL	junit.framework.AssertionFailedError: Can't get service reference for org.osgi.service.cm.ConfigurationAdminnull
 cm	org.osgi.test.cases.cm.junit.CMControl	testManagedServiceRegistrationWithMultiplPIDs(org.osgi.test.cases.cm.junit.CMControl)	FAIL	junit.framework.AssertionFailedError: Can't get service reference for org.osgi.service.cm.ConfigurationAdminnull
